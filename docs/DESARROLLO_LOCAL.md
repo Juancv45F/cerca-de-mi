@@ -2,9 +2,9 @@
 
 ## Ejecutar la primera versión
 
-1. Instalar Node.js 24 LTS.
+1. Instalar Node.js 24 LTS, versión 24.3 o posterior.
 2. Ejecutar `npm ci` desde la carpeta del proyecto.
-3. Ejecutar `npm run web` para abrir la versión web o `npm run mobile` para obtener el QR de Expo Go en Android. El proyecto y el teléfono deben utilizar SDK 57.
+3. Ejecutar `npm run web` para abrir la versión web o `npm run mobile` para obtener el QR de Expo Go en Android. El proyecto y el teléfono deben utilizar SDK 58.
 
 Configurar `.env` para consultar los lugares reales de Google mediante Supabase; ver [configuración y pruebas](LUGARES_REALES.md). No hay modo demostración ni datos ficticios. Sin configuración o ubicación la pantalla explica qué falta.
 

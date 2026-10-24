@@ -1,12 +1,12 @@
 # Dependencias: revisión inicial
 
-Fecha: **23 de octubre de 2026**. Revisar de nuevo antes de distribuir la beta.
+Revisión inicial: **23 de octubre de 2026**. Actualización a SDK 58: **24 de octubre de 2026**. Revisar de nuevo antes de distribuir la beta.
 
-Se utiliza Expo SDK 57 y sus versiones recomendadas de React Native, React y módulos nativos para coincidir con Expo Go del teléfono de prueba. La primera entrega utilizó SDK 58. El archivo `package-lock.json` conserva la instalación exacta para `npm ci`.
+Se utiliza Expo SDK 58 y sus versiones recomendadas de React Native, React y módulos nativos para coincidir con Expo Go actualizado en el teléfono de prueba. El archivo `package-lock.json` conserva la instalación exacta para `npm ci`.
 
 La auditoría inicial de npm informa **cinco alertas de severidad alta**. Dos dependencias afectadas propagan alertas a los paquetes de herramientas que las contienen:
 
-Al ajustar la instalación a SDK 57 el 24 de octubre, npm informa **8 alertas: 3 moderadas y 5 altas**. Se mantiene pendiente su revisión antes de distribuir la beta; no se fuerza una actualización que mezcle versiones incompatibles del SDK.
+El ajuste temporal a SDK 57 informó 8 alertas (3 moderadas y 5 altas). Al actualizar de nuevo a SDK 58 el 24 de octubre, npm informa **5 alertas altas**. Se mantiene pendiente su revisión antes de distribuir la beta; no se fuerza una actualización que mezcle versiones incompatibles del SDK.
 
 | Dependencia        | Utilizada por                             | Estado de la revisión                                                                                                                                        |
 | ------------------ | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |

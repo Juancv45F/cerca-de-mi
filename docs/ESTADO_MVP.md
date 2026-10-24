@@ -47,11 +47,12 @@ Esta etapa todavía no constituye el MVP completo. Las pantallas legales describ
 
 ## Compatibilidad con Expo Go y retiro de demostración
 
-- [x] El usuario confirmó Expo Go SDK 57 en Android. El proyecto se ajusta a SDK 57 y sus versiones recomendadas de React, React Native y módulos nativos.
+- [x] El usuario actualizó Expo Go en Android y confirmó que ahora solicita SDK 58. El proyecto utiliza SDK 58 y sus versiones recomendadas de React, React Native y módulos nativos.
+- [x] Instalación reproducible con `npm ci`, dependencias verificadas por Expo y 20/20 comprobaciones de Expo Doctor. Tipos, lint, formato, 34 pruebas y exportaciones de web y Android/Hermes aprobados con SDK 58 el 24 de octubre de 2026.
 - [x] Comandos `npm run mobile` (LAN con caché limpia) y `npm run mobile:tunnel` (alternativa de red).
 - [x] Mapa ilustrativo retirado, eliminando el origen del aviso web sobre la propiedad `accessible` en un SVG.
 - [x] Inicio y exploración muestran solo resultados de Google, sin tarjetas ficticias ni selector de demostración. Sin configuración o ubicación se presenta el aviso correspondiente.
-- [x] Confirmar apertura y permiso de ubicación en el teléfono después de reiniciar el servidor con SDK 57.
+- [ ] Volver a confirmar apertura y permiso de ubicación en el teléfono después de reiniciar el servidor con SDK 58.
 
 Pasos para el teléfono: [Expo Go en Android](EXPO_GO_ANDROID.md).
 

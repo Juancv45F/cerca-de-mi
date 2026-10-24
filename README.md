@@ -19,7 +19,7 @@ La distribución prevista es una beta privada: PWA en Firebase Hosting y APK par
 
 ## Base tecnológica
 
-- React Native con Expo SDK 57, TypeScript y Expo Router para Android y web. Se usa SDK 57 para coincidir con Expo Go del dispositivo de prueba.
+- React Native con Expo SDK 58, TypeScript y Expo Router para Android y web. Se usa SDK 58 para coincidir con Expo Go actualizado en el dispositivo de prueba.
 - TanStack Query para la capa de consultas; ranking bayesiano y distancia Haversine.
 - ESLint, Prettier y Jest; comprobaciones de código y exportaciones mediante GitHub Actions.
 - Cliente de Supabase preparado para la futura autenticación y base de datos.
@@ -54,11 +54,11 @@ npm ci
 npm run web
 ```
 
-Requiere **Node.js 24 LTS** y npm. La versión se indica en `.nvmrc`.
+Requiere **Node.js 24 LTS (24.3 o posterior)** y npm. La versión se indica en `.nvmrc`.
 
 En una copia local que ya tenga esta rama, usar `git switch feature/mapa`. Esta entrega parte de la configuración inicial todavía en revisión.
 
-Para Android, ejecutar `npm run mobile` y escanear el QR desde Expo Go compatible con SDK 57. La computadora y el teléfono deben estar en la misma red Wi-Fi. [Diagnóstico de Expo Go](docs/EXPO_GO_ANDROID.md). `npm run android` abre un emulador o dispositivo conectado cuando el SDK de Android está instalado. La validación en un dispositivo real sigue pendiente.
+Para Android, ejecutar `npm run mobile` y escanear el QR desde Expo Go compatible con SDK 58. La computadora y el teléfono deben estar en la misma red Wi-Fi. [Diagnóstico de Expo Go](docs/EXPO_GO_ANDROID.md). `npm run android` abre un emulador o dispositivo conectado cuando el SDK de Android está instalado. La validación en un dispositivo real sigue pendiente.
 
 ### Comprobaciones
 
