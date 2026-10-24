@@ -6,7 +6,7 @@ import { supabaseConfig } from '@/config/env';
 
 let client: SupabaseClient | null = null;
 
-// Se inicializará al implementar autenticación; la demostración no llama a este servicio.
+// Se inicializará al implementar autenticación; Places utiliza una función de servidor.
 export function getSupabaseClient(): SupabaseClient | null {
   if (!supabaseConfig.url || !supabaseConfig.anonKey) return null;
   if (client) return client;

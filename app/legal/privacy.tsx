@@ -6,12 +6,12 @@ export default function PrivacyScreen() {
       title="Privacidad durante las pruebas"
       sections={[
         {
-          title: 'Datos de ejemplo',
-          body: 'La app distingue la demostración con datos ficticios de la búsqueda de lugares reales proporcionados por Google Maps. Todavía no hay registro de usuarios ni almacenamiento de reseñas propias.',
+          title: 'Lugares y calificaciones',
+          body: 'Los nombres, direcciones y calificaciones de los establecimientos son proporcionados por Google Maps. Todavía no hay registro de usuarios ni almacenamiento de reseñas propias.',
         },
         {
           title: 'Permiso de ubicación',
-          body: 'El permiso se solicita al pulsar el botón de ubicación. Al buscar lugares reales, las coordenadas se envían a una función en Supabase y a Google Maps para obtener lugares cercanos. Al abrir el mapa web, Google recibe la información necesaria para mostrar la zona. La app mantiene la ubicación y los resultados solo en memoria durante la sesión, sin seguimiento en segundo plano. Puedes borrarlos desde Mi perfil. La demostración calcula sus distancias desde un punto ficticio en Condesa.',
+          body: 'El permiso se solicita al pulsar el botón de ubicación. Al buscar, las coordenadas se envían a una función en Supabase y a Google Maps para obtener lugares cercanos. Al abrir el mapa web, Google recibe la información necesaria para mostrar la zona. La app mantiene la ubicación y los resultados solo en memoria durante la sesión, sin seguimiento en segundo plano. Puedes borrarlos desde Mi perfil.',
         },
         {
           title: 'Servicios y comentarios',

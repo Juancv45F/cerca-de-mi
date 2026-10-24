@@ -7,11 +7,11 @@ export default function TermsScreen() {
       sections={[
         {
           title: 'Una versión para explorar',
-          body: 'Esta versión permite explorar una demostración y, cuando está configurada, buscar lugares reales por categoría con Google Maps. Crear cuentas y publicar reseñas todavía está en desarrollo.',
+          body: 'Esta versión permite buscar lugares reales por categoría con Google Maps. Crear cuentas y publicar reseñas todavía está en desarrollo.',
         },
         {
           title: 'Fuentes de información',
-          body: 'La demostración está marcada y utiliza datos ficticios. En Lugares reales, los nombres, direcciones y calificaciones proceden de Google Maps; las opiniones no pertenecen a la comunidad de Cerca de Mí. Comprueba directamente con el establecimiento horarios, disponibilidad y dirección antes de desplazarte. Las distancias son en línea recta. El uso de Google Maps está sujeto también a sus condiciones adicionales y política de privacidad.',
+          body: 'Los nombres, direcciones y calificaciones proceden de Google Maps; las opiniones no pertenecen a la comunidad de Cerca de Mí. Comprueba directamente con el establecimiento horarios, disponibilidad y dirección antes de desplazarte. Las distancias son en línea recta. El uso de Google Maps está sujeto también a sus condiciones adicionales y política de privacidad.',
           links: [
             {
               label: 'Condiciones adicionales de Google Maps',

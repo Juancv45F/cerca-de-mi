@@ -9,7 +9,6 @@ import {
   type ViewStyle,
 } from 'react-native';
 import type { LucideIcon } from 'lucide-react-native';
-import { FlaskConical } from 'lucide-react-native';
 import { colors } from '@/constants/theme';
 
 export function Button({
@@ -77,17 +76,6 @@ export function Chip({
       {Icon ? <Icon size={16} color={selected ? '#fff' : colors.muted} /> : null}
       <Text style={[styles.chipText, selected && { color: '#fff' }]}>{children}</Text>
     </Pressable>
-  );
-}
-
-export function DemoNotice() {
-  return (
-    <View style={styles.notice}>
-      <FlaskConical size={16} color={colors.primary} />
-      <Text style={styles.noticeText}>
-        Modo demostración · Los lugares y las opiniones son ficticios.
-      </Text>
-    </View>
   );
 }
 

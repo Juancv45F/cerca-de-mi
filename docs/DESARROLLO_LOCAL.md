@@ -4,22 +4,22 @@
 
 1. Instalar Node.js 24 LTS.
 2. Ejecutar `npm ci` desde la carpeta del proyecto.
-3. Ejecutar `npm run web` para abrir la versión web o `npm start` para obtener el QR de Expo.
+3. Ejecutar `npm run web` para abrir la versión web o `npm run mobile` para obtener el QR de Expo Go en Android. El proyecto y el teléfono deben utilizar SDK 57.
 
-No se necesita `.env` para la demostración. Sus datos están en `src/data/demo-places.ts` y son ficticios. La opción Lugares reales consulta Google a través de Supabase; ver [configuración y pruebas](LUGARES_REALES.md).
+Configurar `.env` para consultar los lugares reales de Google mediante Supabase; ver [configuración y pruebas](LUGARES_REALES.md). No hay modo demostración ni datos ficticios. Sin configuración o ubicación la pantalla explica qué falta.
 
 ## Recorrido de comprobación manual
 
 - Abrir el inicio y comprobar las seis categorías.
-- Elegir Demostración y seleccionar Cafeterías: deben mostrarse únicamente los dos cafés de ejemplo.
-- Buscar `CAFE BOTANICO`: debe encontrarse Café Botánico aunque no se escriban acentos.
+- Compartir la ubicación y seleccionar Cafeterías: deben mostrarse resultados reales de esa categoría.
+- Buscar un nombre de los resultados y comprobar el filtro sin depender de mayúsculas o acentos.
 - Buscar un texto sin coincidencias y utilizar «Ver todos los lugares» para limpiar los filtros.
 - Cambiar entre recomendados, más cercanos y mejor calificados.
 - Abrir un detalle y volver a los resultados; la búsqueda debe conservarse.
-- Alternar entre lista y vista ilustrativa del mapa.
+- Alternar entre lista y mapa web real.
 - Abrir Mi perfil y las dos pantallas de información de la prueba.
 - Comprobar que no se solicita ubicación automáticamente.
-- En un dispositivo propio, probar el permiso y los mensajes de permiso concedido, denegado o error. En Lugares reales se envían las coordenadas a Supabase y Google; en demostración las distancias conservan su origen ficticio. Mi perfil permite borrar ubicación y resultados de la sesión.
+- En un dispositivo propio, probar el permiso y los mensajes de permiso concedido, denegado o error. Al buscar se envían las coordenadas a Supabase y Google. Mi perfil permite borrar ubicación y resultados de la sesión.
 - Revisar el diseño con ventana estrecha y en escritorio, además de Android y Safari cuando estén disponibles.
 
 ## Comprobaciones automáticas

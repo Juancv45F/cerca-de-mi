@@ -14,10 +14,9 @@ import {
 import { AppHeader } from '@/components/AppHeader';
 import { PlaceArt } from '@/components/PlaceArt';
 import { Screen } from '@/components/Screen';
-import { Button, DemoNotice, SectionTitle } from '@/components/ui';
+import { Button, SectionTitle } from '@/components/ui';
 import { getCategory } from '@/constants/categories';
 import { colors } from '@/constants/theme';
-import { getDemoPlace } from '@/services/places.service';
 import { formatDistance, haversineKm } from '@/utils/distance';
 import { getLivePlace } from '@/services/live-places.service';
 import { useLocation } from '@/hooks/useLocation';
@@ -25,7 +24,7 @@ import { GoogleAttribution } from '@/components/GoogleAttribution';
 
 export default function PlaceScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const live = typeof id === 'string' && id.startsWith('google:');
+  const validId = typeof id === 'string' && id.startsWith('google:');
   const [focused, setFocused] = useState(false);
   useFocusEffect(
     useCallback(() => {
@@ -37,18 +36,18 @@ export default function PlaceScreen() {
   const result = useQuery({
     queryKey: ['google-place', id],
     queryFn: ({ signal }) => getLivePlace(id, signal),
-    enabled: live && focused,
+    enabled: validId && focused,
     staleTime: 60000,
     gcTime: 300000,
     retry: false,
     refetchOnWindowFocus: false,
     refetchOnReconnect: false,
   });
-  const place = live ? result.data : typeof id === 'string' ? getDemoPlace(id) : undefined;
+  const place = result.data;
   const wide = useWindowDimensions().width >= 900;
   const back = () => (router.canGoBack() ? router.back() : router.replace('/(tabs)/explore'));
 
-  if (live && result.isPending)
+  if (validId && result.isPending)
     return (
       <View style={{ flex: 1 }}>
         <AppHeader />
@@ -81,17 +80,14 @@ export default function PlaceScreen() {
           <ArrowLeft size={17} color={colors.muted} />
           <Text style={styles.backText}>Volver a los lugares</Text>
         </Pressable>
-        {live ? <GoogleAttribution place={place} /> : <DemoNotice />}
+        <GoogleAttribution place={place} />
         <View style={{ flexDirection: wide ? 'row' : 'column', gap: 28 }}>
           <View style={{ flex: 1, gap: 24 }}>
             <View style={styles.art}>
               <PlaceArt categoryId={place.categoryId} />
             </View>
             <View style={{ gap: 15 }}>
-              <Text style={styles.category}>
-                {category.singular.toUpperCase()}
-                {live ? '' : ' · LUGAR FICTICIO'}
-              </Text>
+              <Text style={styles.category}>{category.singular.toUpperCase()}</Text>
               <Text accessibilityRole="header" style={styles.title}>
                 {place.name}
               </Text>
@@ -100,10 +96,7 @@ export default function PlaceScreen() {
                 <Text style={styles.ratingText}>
                   {place.reviewCount ? place.ratingAvg.toFixed(1) : 'Sin calificaciones'}
                 </Text>
-                <Text style={styles.muted}>
-                  {place.reviewCount}{' '}
-                  {live ? 'calificaciones en Google Maps' : 'opiniones de ejemplo'}
-                </Text>
+                <Text style={styles.muted}>{place.reviewCount} calificaciones en Google Maps</Text>
               </View>
               <Text style={styles.description}>{place.description}</Text>
               <View style={styles.tags}>
@@ -115,7 +108,7 @@ export default function PlaceScreen() {
               </View>
             </View>
             <View style={styles.card}>
-              <SectionTitle title={live ? 'Reseñas de Cerca de Mí' : 'Una opinión de muestra'} />
+              <SectionTitle title="Reseñas de Cerca de Mí" />
               {place.review ? (
                 <View style={{ gap: 13 }}>
                   <Text style={styles.author}>{place.review.author}</Text>
@@ -137,9 +130,8 @@ export default function PlaceScreen() {
                 </View>
               ) : (
                 <Text style={styles.description}>
-                  {live
-                    ? 'Las reseñas de nuestra comunidad estarán disponibles en una próxima etapa. La calificación mostrada arriba pertenece a Google Maps.'
-                    : 'Este lugar aún no tiene una reseña de muestra.'}
+                  Las reseñas de nuestra comunidad estarán disponibles en una próxima etapa. La
+                  calificación mostrada arriba pertenece a Google Maps.
                 </Text>
               )}
               <View style={styles.reviewNote}>
@@ -154,44 +146,29 @@ export default function PlaceScreen() {
           <View style={[{ gap: 20 }, wide && { width: 320 }]}>
             <View style={styles.card}>
               <MapPin size={25} color={colors.primary} />
-              <Text style={styles.cardTitle}>
-                {live ? 'Dónde encontrarlo' : 'La zona de ejemplo'}
-              </Text>
+              <Text style={styles.cardTitle}>Dónde encontrarlo</Text>
               <Text style={styles.description}>{place.address}</Text>
-              {live ? (
-                <>
-                  {location.coordinates ? (
-                    <Text style={styles.distance}>
-                      {formatDistance(haversineKm(location.coordinates, place.coordinates))} en
-                      línea recta de tu ubicación
-                    </Text>
-                  ) : null}
-                  <Text style={styles.note}>
-                    Comprueba los horarios y la disponibilidad directamente con el establecimiento.
-                  </Text>
-                  {place.googleMapsUri ? (
-                    <Button
-                      secondary
-                      onPress={() => {
-                        void Linking.openURL(place.googleMapsUri!).catch(() => {});
-                      }}
-                    >
-                      Ver en Google Maps
-                    </Button>
-                  ) : null}
-                </>
-              ) : (
-                <>
+              <>
+                {location.coordinates ? (
                   <Text style={styles.distance}>
-                    {formatDistance('distanceKm' in place ? (place.distanceKm as number) : 0)} del
-                    punto de ejemplo
+                    {formatDistance(haversineKm(location.coordinates, place.coordinates))} en línea
+                    recta de tu ubicación
                   </Text>
-                  <Text style={styles.note}>
-                    Esta dirección es ficticia. No la utilices para desplazarte a un establecimiento
-                    real.
-                  </Text>
-                </>
-              )}
+                ) : null}
+                <Text style={styles.note}>
+                  Comprueba los horarios y la disponibilidad directamente con el establecimiento.
+                </Text>
+                {place.googleMapsUri ? (
+                  <Button
+                    secondary
+                    onPress={() => {
+                      void Linking.openURL(place.googleMapsUri!).catch(() => {});
+                    }}
+                  >
+                    Ver en Google Maps
+                  </Button>
+                ) : null}
+              </>
             </View>
             <View style={styles.card}>
               <Text style={styles.cardTitle}>¿Por qué este lugar?</Text>
@@ -204,7 +181,7 @@ export default function PlaceScreen() {
                 onPress={() =>
                   router.push({
                     pathname: '/(tabs)/explore',
-                    params: { category: place.categoryId, q: '', mode: live ? 'live' : 'demo' },
+                    params: { category: place.categoryId, q: '' },
                   })
                 }
               >

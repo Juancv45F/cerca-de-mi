@@ -4,13 +4,13 @@
 
 1. Configurar en `.env` `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY` con una clave **sb_publishable_**, y `EXPO_PUBLIC_GOOGLE_MAPS_WEB_KEY`.
 2. Reiniciar Expo si estaba abierto después de cambiar `.env`: detener con Ctrl+C y ejecutar `npm run web`.
-3. Abrir Explorar → Lugares reales → Usar mi ubicación y buscar. Aceptar el permiso del navegador. No se consulta ubicación automáticamente.
+3. En Inicio o Explorar, pulsar Usar mi ubicación y buscar. Aceptar el permiso del navegador o dispositivo. No se consulta ubicación automáticamente.
 4. Elegir una categoría y abrir un resultado. Alternar Vista mapa para mostrar el mapa web y tocar un marcador para ver el detalle.
 5. Mi perfil → Borrar ubicación y resultados elimina la ubicación y las consultas de la memoria de la app; el permiso se revoca desde el navegador o dispositivo.
 
-Se devuelven hasta 20 lugares en 2 km; el texto filtra esos resultados, sin realizar nuevas consultas al escribir. Cambiar categoría o pulsar Buscar de nuevo consulta el servidor. Las distancias son en línea recta. El orden recomendado aplica el ranking bayesiano a las **calificaciones de Google Maps**, mientras se implementan las reseñas propias. Un error del servicio se muestra explícitamente; no sustituye resultados reales por ejemplos.
+Se devuelven hasta 20 lugares en 2 km; el texto filtra esos resultados, sin realizar nuevas consultas al escribir. Cambiar categoría o pulsar Actualizar resultados consulta el servidor. Las distancias son en línea recta. El orden recomendado aplica el ranking bayesiano a las **calificaciones de Google Maps**, mientras se implementan las reseñas propias. Un error del servicio se muestra explícitamente. No hay modo demostración ni resultados ficticios.
 
-La demostración sigue disponible por separado. En Android funcionan lista y detalle reales, pero el mapa integrado está pendiente; se ofrece abrir Google Maps externamente. El navegador requiere HTTPS o localhost para solicitar ubicación.
+En Android están implementados lista y detalle reales, pero el mapa integrado está pendiente; se ofrece abrir Google Maps externamente. El navegador requiere HTTPS o localhost para solicitar ubicación. Para conectar el teléfono, seguir [Expo Go en Android](EXPO_GO_ANDROID.md).
 
 ## Servidor
 

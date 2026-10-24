@@ -2,9 +2,11 @@
 
 Fecha: **23 de octubre de 2026**. Revisar de nuevo antes de distribuir la beta.
 
-Se utiliza Expo SDK 58 y sus versiones recomendadas de React Native, React y módulos nativos. El archivo `package-lock.json` conserva la instalación exacta para `npm ci`.
+Se utiliza Expo SDK 57 y sus versiones recomendadas de React Native, React y módulos nativos para coincidir con Expo Go del teléfono de prueba. La primera entrega utilizó SDK 58. El archivo `package-lock.json` conserva la instalación exacta para `npm ci`.
 
 La auditoría inicial de npm informa **cinco alertas de severidad alta**. Dos dependencias afectadas propagan alertas a los paquetes de herramientas que las contienen:
+
+Al ajustar la instalación a SDK 57 el 24 de octubre, npm informa **8 alertas: 3 moderadas y 5 altas**. Se mantiene pendiente su revisión antes de distribuir la beta; no se fuerza una actualización que mezcle versiones incompatibles del SDK.
 
 | Dependencia        | Utilizada por                             | Estado de la revisión                                                                                                                                        |
 | ------------------ | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -13,6 +15,6 @@ La auditoría inicial de npm informa **cinco alertas de severidad alta**. Dos de
 
 Fuentes: [aviso de node-forge](https://github.com/advisories/GHSA-86w9-cpqp-85rv) y [aviso de Zod](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5).
 
-Estas alertas permanecen abiertas. La aplicación de demostración no usa Zod para validar entradas ni opera servicios de certificados, pero las herramientas forman parte del entorno de desarrollo. La auditoría debe resolverse o evaluarse expresamente antes de la beta real.
+Estas alertas de la revisión inicial requieren seguimiento. La aplicación no usa Zod para validar entradas ni opera servicios de certificados, pero las herramientas forman parte del entorno de desarrollo. La auditoría debe resolverse o evaluarse expresamente antes de distribuir la beta.
 
 Para repetir la revisión: `npm audit`. Cualquier actualización debe mantener las versiones nativas compatibles con el SDK y pasar las comprobaciones y exportaciones del proyecto.

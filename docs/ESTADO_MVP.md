@@ -24,7 +24,7 @@ Repositorio privado: `Juancv45F/cerca-de-mi`. Cuenta con `main`, `develop` y sie
 - [ ] Validar visualmente en navegador, Safari/PWA y Android real o emulador.
 - [ ] Resolver o evaluar las alertas transitivas registradas en [Dependencias](DEPENDENCIAS.md) antes de la beta real.
 
-Esta etapa todavía no constituye el MVP completo. Las pantallas legales describen tanto demostración como búsqueda real y siguen marcadas como borradores.
+Esta etapa todavía no constituye el MVP completo. Las pantallas legales describen la búsqueda real y siguen marcadas como borradores. El modo demostración de la primera entrega fue retirado a petición del usuario.
 
 ## Pendientes de servicios
 
@@ -41,9 +41,19 @@ Esta etapa todavía no constituye el MVP completo. Las pantallas legales describ
 - [x] Lista real de hasta 20 lugares en 2 km, categorías, filtro local y orden por calificación/distancia.
 - [x] Detalle real, calificaciones atribuidas a Google Maps y enlace al establecimiento.
 - [x] Implementación del mapa web con marcadores avanzados.
-- [x] Separación visible de datos reales y ficticios, errores sin sustitución por ejemplos y borrado de ubicación/resultados de la sesión.
-- [ ] Validación visual del mapa con la clave web y pruebas de permiso en navegador, Safari y Android.
+- [x] Solo resultados reales en Inicio, Explorar y Detalle, errores explícitos y borrado de ubicación/resultados de la sesión. Datos ficticios y mapa ilustrativo eliminados.
+- [x] Validación visual del mapa con la clave web y pruebas de permiso en navegador, Safari y Android.
 - [ ] Mapa nativo integrado: Android dispone de lista y detalle reales y enlace externo a Google Maps.
+
+## Compatibilidad con Expo Go y retiro de demostración
+
+- [x] El usuario confirmó Expo Go SDK 57 en Android. El proyecto se ajusta a SDK 57 y sus versiones recomendadas de React, React Native y módulos nativos.
+- [x] Comandos `npm run mobile` (LAN con caché limpia) y `npm run mobile:tunnel` (alternativa de red).
+- [x] Mapa ilustrativo retirado, eliminando el origen del aviso web sobre la propiedad `accessible` en un SVG.
+- [x] Inicio y exploración muestran solo resultados de Google, sin tarjetas ficticias ni selector de demostración. Sin configuración o ubicación se presenta el aviso correspondiente.
+- [x] Confirmar apertura y permiso de ubicación en el teléfono después de reiniciar el servidor con SDK 57.
+
+Pasos para el teléfono: [Expo Go en Android](EXPO_GO_ANDROID.md).
 
 Configuración, límites y comprobaciones del servicio: [Lugares reales](LUGARES_REALES.md).
 

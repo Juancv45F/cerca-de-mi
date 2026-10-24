@@ -77,13 +77,12 @@ export default function ProfileScreen() {
         </Button>
         {location.status === 'granted' ? (
           <Text accessibilityLiveRegion="polite" style={styles.success}>
-            Ubicación disponible para tus próximas búsquedas. Los ejemplos conservan su zona
-            ficticia.
+            Ubicación disponible para tus próximas búsquedas de lugares reales.
           </Text>
         ) : location.status === 'denied' ? (
           <Text accessibilityLiveRegion="polite" style={styles.body}>
-            No se concedió el permiso. Puedes seguir explorando sin compartir tu ubicación. Si lo
-            bloqueaste, puedes cambiarlo en los ajustes del navegador o dispositivo.
+            No se concedió el permiso. Puedes habilitarlo en los ajustes del navegador o del
+            dispositivo para buscar lugares cercanos.
           </Text>
         ) : location.status === 'error' ? (
           <Text accessibilityLiveRegion="polite" style={styles.error}>

@@ -4,9 +4,9 @@ MVP de una aplicación para encontrar lugares cercanos por categoría y ordenarl
 
 ## Estado
 
-Primera versión local navegable con Expo, TypeScript y Expo Router. Incluye inicio, seis categorías, búsqueda con filtros, ordenamiento, detalle del lugar y perfil de invitado. Funciona en modo demostración sin configurar servicios externos.
+Versión local navegable con Expo, TypeScript y Expo Router. Incluye inicio, seis categorías, búsqueda con filtros, ordenamiento, detalle del lugar y perfil de invitado.
 
-Incluye **Lugares reales** mediante Supabase y Google Places (New), ubicación bajo petición y mapa web con marcadores. La demostración sigue disponible sin claves y usa datos ficticios de Condesa, CDMX. Las calificaciones reales pertenecen a Google Maps; las reseñas propias todavía están pendientes.
+La app muestra **solo lugares reales** mediante Supabase y Google Places (New), con ubicación bajo petición y mapa web con marcadores. Sin conexión configurada o sin ubicación se muestra el aviso correspondiente. Las calificaciones pertenecen a Google Maps; las reseñas propias todavía están pendientes.
 
 La distribución prevista es una beta privada: PWA en Firebase Hosting y APK para Android en Firebase App Distribution. En iPhone se utilizará la PWA mediante Safari.
 
@@ -19,10 +19,10 @@ La distribución prevista es una beta privada: PWA en Firebase Hosting y APK par
 
 ## Base tecnológica
 
-- React Native con Expo SDK 58, TypeScript y Expo Router para Android y web.
+- React Native con Expo SDK 57, TypeScript y Expo Router para Android y web. Se usa SDK 57 para coincidir con Expo Go del dispositivo de prueba.
 - TanStack Query para la capa de consultas; ranking bayesiano y distancia Haversine.
 - ESLint, Prettier y Jest; comprobaciones de código y exportaciones mediante GitHub Actions.
-- Cliente de Supabase preparado para la futura autenticación y base de datos. La demostración no lo utiliza.
+- Cliente de Supabase preparado para la futura autenticación y base de datos.
 - Google Places mediante Edge Function con validación y límites de consultas. Mapa web con `@vis.gl/react-google-maps`; mapa integrado de Android pendiente.
 - Firebase y EAS pendientes de asociación para distribuir la beta.
 
@@ -58,7 +58,7 @@ Requiere **Node.js 24 LTS** y npm. La versión se indica en `.nvmrc`.
 
 En una copia local que ya tenga esta rama, usar `git switch feature/mapa`. Esta entrega parte de la configuración inicial todavía en revisión.
 
-Para Android, ejecutar `npm start` y abrir el QR con una versión de Expo Go compatible con SDK 58. `npm run android` abre un emulador o dispositivo conectado cuando el SDK de Android está instalado. La validación en un dispositivo real sigue pendiente.
+Para Android, ejecutar `npm run mobile` y escanear el QR desde Expo Go compatible con SDK 57. La computadora y el teléfono deben estar en la misma red Wi-Fi. [Diagnóstico de Expo Go](docs/EXPO_GO_ANDROID.md). `npm run android` abre un emulador o dispositivo conectado cuando el SDK de Android está instalado. La validación en un dispositivo real sigue pendiente.
 
 ### Comprobaciones
 
@@ -70,9 +70,9 @@ npm run export:android
 
 `check` ejecuta TypeScript, ESLint, Prettier y Jest. La exportación de Android comprueba el empaquetado de JavaScript y recursos; no genera un APK ni sustituye una prueba en un dispositivo.
 
-### Configuración opcional
+### Configuración de servicios
 
-Copiar `.env.example` a `.env` y seguir [Lugares reales](docs/LUGARES_REALES.md). La búsqueda requiere la función `nearby-places` y sus migraciones en Supabase, una clave pública de Supabase y la clave de Places guardada exclusivamente en el servidor. El registro sigue pendiente. La demostración no requiere claves.
+Copiar `.env.example` a `.env` y seguir [Lugares reales](docs/LUGARES_REALES.md). La búsqueda requiere la función `nearby-places` y sus migraciones en Supabase, una clave pública de Supabase y la clave de Places guardada exclusivamente en el servidor. El registro sigue pendiente.
 
 `EXPO_PUBLIC_FEEDBACK_URL` permite configurar un enlace `https://` o `mailto:` para los comentarios de testers. Si no existe, la pantalla explica que el canal todavía está en preparación.
 

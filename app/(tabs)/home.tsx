@@ -7,29 +7,35 @@ import {
   MapPin,
   Search,
   ShieldCheck,
-  Sparkles,
 } from 'lucide-react-native';
-import { Pressable, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
+import {
+  ActivityIndicator,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+  useWindowDimensions,
+} from 'react-native';
 import { CategoryIcon } from '@/components/CategoryIcon';
-import { MapPreview } from '@/components/MapPreview';
+import { LocationPrompt } from '@/components/LocationPrompt';
 import { PlaceCard } from '@/components/PlaceCard';
 import { Screen } from '@/components/Screen';
-import { Button, DemoNotice, SectionTitle } from '@/components/ui';
+import { Button, SectionTitle } from '@/components/ui';
 import { categories } from '@/constants/categories';
 import { colors } from '@/constants/theme';
-import { livePlacesConfigured } from '@/config/env';
-import { DEMO_AREA } from '@/data/demo-places';
-import { searchDemoPlaces } from '@/services/places.service';
-
-const featured = searchDemoPlaces().slice(0, 3);
+import { usePlaces } from '@/hooks/usePlaces';
+import { useLocation } from '@/hooks/useLocation';
 
 export default function HomeScreen() {
   const [query, setQuery] = useState('');
+  const results = usePlaces({});
+  const location = useLocation();
   const wide = useWindowDimensions().width >= 900;
   const openSearch = () =>
     router.push({
       pathname: '/(tabs)/explore',
-      params: { q: query.trim(), category: '', mode: livePlacesConfigured ? 'live' : 'demo' },
+      params: { q: query.trim(), category: '' },
     });
 
   return (
@@ -75,25 +81,16 @@ export default function HomeScreen() {
           </View>
           <View style={styles.location}>
             <MapPin size={14} color={colors.primary} />
-            <Text style={styles.locationText}>
-              {livePlacesConfigured
-                ? 'Busca lugares reales al compartir tu ubicación'
-                : `Zona de ejemplo: ${DEMO_AREA}`}
-            </Text>
+            <Text style={styles.locationText}>Busca lugares reales al compartir tu ubicación</Text>
           </View>
         </View>
         <View style={[styles.heroMap, wide && { flex: 1 }]}>
-          <MapPreview compact={!wide} />
-          <Text style={styles.locationText}>Ilustración de la experiencia</Text>
-          <View style={styles.floatingCard}>
-            <View style={styles.floatingIcon}>
-              <Sparkles size={21} color={colors.primary} />
-            </View>
-            <View style={{ flex: 1, gap: 5 }}>
-              <Text style={styles.floatingTitle}>Menos vueltas. Más descubrimientos.</Text>
-              <Text style={styles.floatingText}>Encuentra tu siguiente buen lugar.</Text>
-            </View>
-          </View>
+          <LocationPrompt
+            refreshing={results.isFetching}
+            refresh={() => {
+              void results.refetch();
+            }}
+          />
         </View>
       </View>
       <View>
@@ -113,7 +110,6 @@ export default function HomeScreen() {
                   params: {
                     category: category.id,
                     q: '',
-                    mode: livePlacesConfigured ? 'live' : 'demo',
                   },
                 })
               }
@@ -138,15 +134,13 @@ export default function HomeScreen() {
       </View>
       <View>
         <SectionTitle
-          title="Conoce la demostración"
-          subtitle="Ejemplos para explorar la app sin compartir tu ubicación."
+          title="Descubrimientos cerca de ti"
+          subtitle="Lugares reales ordenados por calificación y cercanía."
           action={
             wide ? (
               <Pressable
                 accessibilityRole="link"
-                onPress={() =>
-                  router.push({ pathname: '/(tabs)/explore', params: { mode: 'demo' } })
-                }
+                onPress={() => router.push('/(tabs)/explore')}
                 style={styles.textLink}
               >
                 <Text style={styles.textLinkText}>Explorar todos</Text>
@@ -155,19 +149,46 @@ export default function HomeScreen() {
             ) : undefined
           }
         />
-        <DemoNotice />
+        {!location.coordinates ? (
+          <Text style={styles.description}>
+            Comparte tu ubicación para ver los lugares de tu zona.
+          </Text>
+        ) : results.isFetching ? (
+          <ActivityIndicator
+            color={colors.primary}
+            accessibilityLabel="Buscando lugares cercanos"
+          />
+        ) : results.isError ? (
+          <View style={{ gap: 16 }}>
+            <Text accessibilityRole="alert" style={styles.description}>
+              {results.error.message}
+            </Text>
+            <Button
+              secondary
+              onPress={() => {
+                void results.refetch();
+              }}
+            >
+              Volver a intentar
+            </Button>
+          </View>
+        ) : !results.data.length ? (
+          <Text style={styles.description}>
+            No encontramos lugares en esta zona. Prueba otra categoría o actualiza tu ubicación.
+          </Text>
+        ) : null}
         <View style={[styles.featured, { flexDirection: wide ? 'row' : 'column' }]}>
-          {featured.map((place) => (
+          {results.data.slice(0, 3).map((place) => (
             <View key={place.id} style={wide ? { flex: 1 } : undefined}>
               <PlaceCard place={place} />
             </View>
           ))}
         </View>
-        {!wide ? (
+        {!wide && results.data.length ? (
           <Button
             secondary
             icon={ArrowRight}
-            onPress={() => router.push({ pathname: '/(tabs)/explore', params: { mode: 'demo' } })}
+            onPress={() => router.push('/(tabs)/explore')}
             style={{ marginTop: 18 }}
           >
             Explorar todos los lugares

@@ -5,8 +5,8 @@ export type Coordinates = { latitude: number; longitude: number };
 
 export type Place = {
   id: string;
-  source?: 'google' | 'demo';
-  googlePlaceId?: string;
+  source: 'google';
+  googlePlaceId: string;
   googleMapsUri?: string;
   attributions?: { provider: string; providerUri?: string }[];
   name: string;

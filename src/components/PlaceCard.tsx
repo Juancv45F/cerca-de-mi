@@ -19,7 +19,7 @@ export function PlaceCard({
   return (
     <Pressable
       accessibilityRole="link"
-      accessibilityLabel={`Ver ${place.name}, ${category.singular}, ${place.source === 'google' ? 'datos de Google Maps' : 'datos de ejemplo'}`}
+      accessibilityLabel={`Ver ${place.name}, ${category.singular}, datos de Google Maps`}
       onPress={() => router.push({ pathname: '/place/[id]', params: { id: place.id } })}
       style={({ pressed }) => [
         styles.card,
@@ -31,7 +31,6 @@ export function PlaceCard({
       <View style={[styles.body, horizontal && { flex: 1, paddingVertical: 14 }]}>
         <View style={styles.labelRow}>
           <Text style={styles.category}>{category.singular}</Text>
-          {place.source !== 'google' ? <Text style={styles.example}>Ejemplo</Text> : null}
         </View>
         <Text style={styles.name} numberOfLines={1}>
           {place.name}
@@ -39,14 +38,14 @@ export function PlaceCard({
         <View style={styles.details}>
           <Star size={14} color="#AD7E34" fill="#E5AC5D" />
           <Text style={styles.rating}>
-            {place.reviewCount > 0 ? place.ratingAvg.toFixed(1) : 'Nuevo'}
+            {place.reviewCount > 0 ? place.ratingAvg.toFixed(1) : 'Sin calificaciones'}
           </Text>
           {place.reviewCount > 0 ? <Text style={styles.reviews}>({place.reviewCount})</Text> : null}
           <Text style={styles.separator}>·</Text>
           <MapPin size={13} color={colors.muted} />
           <Text style={styles.distance}>{formatDistance(place.distanceKm)}</Text>
         </View>
-        {place.source === 'google' ? <GoogleAttribution place={place} /> : null}
+        <GoogleAttribution place={place} />
         {!horizontal ? (
           <View style={styles.bottom}>
             <Text style={styles.tag} numberOfLines={1}>
