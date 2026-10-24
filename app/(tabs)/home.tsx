@@ -17,6 +17,7 @@ import { Screen } from '@/components/Screen';
 import { Button, DemoNotice, SectionTitle } from '@/components/ui';
 import { categories } from '@/constants/categories';
 import { colors } from '@/constants/theme';
+import { livePlacesConfigured } from '@/config/env';
 import { DEMO_AREA } from '@/data/demo-places';
 import { searchDemoPlaces } from '@/services/places.service';
 
@@ -26,7 +27,10 @@ export default function HomeScreen() {
   const [query, setQuery] = useState('');
   const wide = useWindowDimensions().width >= 900;
   const openSearch = () =>
-    router.push({ pathname: '/(tabs)/explore', params: { q: query.trim(), category: '' } });
+    router.push({
+      pathname: '/(tabs)/explore',
+      params: { q: query.trim(), category: '', mode: livePlacesConfigured ? 'live' : 'demo' },
+    });
 
   return (
     <Screen>
@@ -71,11 +75,16 @@ export default function HomeScreen() {
           </View>
           <View style={styles.location}>
             <MapPin size={14} color={colors.primary} />
-            <Text style={styles.locationText}>Zona de ejemplo: {DEMO_AREA}</Text>
+            <Text style={styles.locationText}>
+              {livePlacesConfigured
+                ? 'Busca lugares reales al compartir tu ubicación'
+                : `Zona de ejemplo: ${DEMO_AREA}`}
+            </Text>
           </View>
         </View>
         <View style={[styles.heroMap, wide && { flex: 1 }]}>
           <MapPreview compact={!wide} />
+          <Text style={styles.locationText}>Ilustración de la experiencia</Text>
           <View style={styles.floatingCard}>
             <View style={styles.floatingIcon}>
               <Sparkles size={21} color={colors.primary} />
@@ -101,7 +110,11 @@ export default function HomeScreen() {
               onPress={() =>
                 router.push({
                   pathname: '/(tabs)/explore',
-                  params: { category: category.id, q: '' },
+                  params: {
+                    category: category.id,
+                    q: '',
+                    mode: livePlacesConfigured ? 'live' : 'demo',
+                  },
                 })
               }
               style={({ pressed }) => [
@@ -125,13 +138,15 @@ export default function HomeScreen() {
       </View>
       <View>
         <SectionTitle
-          title="Un vistazo a lo que viene"
-          subtitle="Así se verán tus próximos descubrimientos."
+          title="Conoce la demostración"
+          subtitle="Ejemplos para explorar la app sin compartir tu ubicación."
           action={
             wide ? (
               <Pressable
                 accessibilityRole="link"
-                onPress={() => router.push('/(tabs)/explore')}
+                onPress={() =>
+                  router.push({ pathname: '/(tabs)/explore', params: { mode: 'demo' } })
+                }
                 style={styles.textLink}
               >
                 <Text style={styles.textLinkText}>Explorar todos</Text>
@@ -152,7 +167,7 @@ export default function HomeScreen() {
           <Button
             secondary
             icon={ArrowRight}
-            onPress={() => router.push('/(tabs)/explore')}
+            onPress={() => router.push({ pathname: '/(tabs)/explore', params: { mode: 'demo' } })}
             style={{ marginTop: 18 }}
           >
             Explorar todos los lugares

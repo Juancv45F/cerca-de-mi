@@ -11,7 +11,7 @@ import {
 } from 'lucide-react-native';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Screen } from '@/components/Screen';
-import { Button, DemoNotice, SectionTitle } from '@/components/ui';
+import { Button, SectionTitle } from '@/components/ui';
 import { colors } from '@/constants/theme';
 import { feedbackUrl } from '@/config/env';
 import { useLocation } from '@/hooks/useLocation';
@@ -44,24 +44,23 @@ export default function ProfileScreen() {
           Tu barrio te espera.
         </Text>
         <Text style={styles.description}>
-          Estás explorando como invitado. Por ahora puedes conocer las categorías y descubrir cómo
-          funcionará Cerca de Mí.
+          Estás explorando como invitado. Puedes descubrir lugares y conocer las categorías de Cerca
+          de Mí.
         </Text>
         <Button icon={Compass} onPress={() => router.push('/(tabs)/explore')}>
           Seguir explorando
         </Button>
       </View>
-      <DemoNotice />
       <View style={styles.card}>
         <SectionTitle title="Tu ubicación, tú decides" />
         <Text style={styles.body}>
-          Cuando la búsqueda real esté disponible, utilizaremos tu ubicación para encontrar lugares
-          cercanos, solo mientras usas la app.
+          Al buscar lugares reales, tu ubicación se envía a Supabase y Google Maps para encontrar
+          establecimientos cercanos.
         </Text>
         <Text style={styles.body}>
-          En esta demostración puedes probar la solicitud del permiso. El navegador puede consultar
-          tu ubicación para solicitarlo. No guardamos ni enviamos tus coordenadas y los ejemplos
-          siguen en Condesa.
+          La app conserva las coordenadas solo en memoria durante esta sesión, sin seguimiento en
+          segundo plano. Puedes borrarlas junto con los resultados guardados temporalmente. Esto no
+          revoca el permiso del navegador o del dispositivo.
         </Text>
         <Button
           secondary
@@ -71,13 +70,15 @@ export default function ProfileScreen() {
             void location.request();
           }}
         >
-          {location.status === 'granted'
-            ? 'Comprobar permiso de ubicación'
-            : 'Probar permiso de ubicación'}
+          {location.coordinates ? 'Actualizar mi ubicación' : 'Obtener mi ubicación'}
+        </Button>
+        <Button secondary onPress={location.clear}>
+          Borrar ubicación y resultados
         </Button>
         {location.status === 'granted' ? (
           <Text accessibilityLiveRegion="polite" style={styles.success}>
-            Permiso concedido. La demostración sigue usando su zona de ejemplo.
+            Ubicación disponible para tus próximas búsquedas. Los ejemplos conservan su zona
+            ficticia.
           </Text>
         ) : location.status === 'denied' ? (
           <Text accessibilityLiveRegion="polite" style={styles.body}>
@@ -108,7 +109,7 @@ export default function ProfileScreen() {
           <ShieldCheck size={20} color={colors.primary} />
           <View style={{ flex: 1, gap: 5 }}>
             <Text style={styles.rowTitle}>Privacidad</Text>
-            <Text style={styles.rowSubtitle}>Información de la demostración</Text>
+            <Text style={styles.rowSubtitle}>Ubicación y servicios utilizados</Text>
           </View>
           <ChevronRight size={17} color={colors.muted} />
         </Pressable>

@@ -8,3 +8,9 @@ export const supabaseConfig = {
   url: process.env.EXPO_PUBLIC_SUPABASE_URL?.trim() ?? '',
   anonKey: process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY?.trim() ?? '',
 };
+
+export const livePlacesConfigured =
+  /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(supabaseConfig.url) &&
+  /^sb_publishable_/.test(supabaseConfig.anonKey);
+
+export const googleMapsWebKey = process.env.EXPO_PUBLIC_GOOGLE_MAPS_WEB_KEY?.trim() ?? '';

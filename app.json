@@ -14,7 +14,7 @@
       "bundler": "metro",
       "output": "single",
       "lang": "es",
-      "description": "Descubre tu próximo lugar favorito. Demostración de Cerca de Mí para explorar lugares por categoría.",
+      "description": "Descubre lugares cercanos por categoría, calificación y distancia con Cerca de Mí.",
       "name": "Cerca de Mí",
       "shortName": "Cerca de Mí",
       "themeColor": "#173F35",

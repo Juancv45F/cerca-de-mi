@@ -1,6 +1,7 @@
 # Dependencias y herramientas JavaScript
 node_modules/
 .expo/
+expo-env.d.ts
 .npm/
 .yarn/cache/
 .yarn/unplugged/

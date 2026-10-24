@@ -6,6 +6,7 @@ import { getCategory } from '@/constants/categories';
 import type { RankedPlace } from '@/types/place';
 import { formatDistance } from '@/utils/distance';
 import { PlaceArt } from './PlaceArt';
+import { GoogleAttribution } from './GoogleAttribution';
 
 export function PlaceCard({
   place,
@@ -18,7 +19,7 @@ export function PlaceCard({
   return (
     <Pressable
       accessibilityRole="link"
-      accessibilityLabel={`Ver ${place.name}, ${category.singular}, datos de ejemplo`}
+      accessibilityLabel={`Ver ${place.name}, ${category.singular}, ${place.source === 'google' ? 'datos de Google Maps' : 'datos de ejemplo'}`}
       onPress={() => router.push({ pathname: '/place/[id]', params: { id: place.id } })}
       style={({ pressed }) => [
         styles.card,
@@ -30,7 +31,7 @@ export function PlaceCard({
       <View style={[styles.body, horizontal && { flex: 1, paddingVertical: 14 }]}>
         <View style={styles.labelRow}>
           <Text style={styles.category}>{category.singular}</Text>
-          <Text style={styles.example}>Ejemplo</Text>
+          {place.source !== 'google' ? <Text style={styles.example}>Ejemplo</Text> : null}
         </View>
         <Text style={styles.name} numberOfLines={1}>
           {place.name}
@@ -45,6 +46,7 @@ export function PlaceCard({
           <MapPin size={13} color={colors.muted} />
           <Text style={styles.distance}>{formatDistance(place.distanceKm)}</Text>
         </View>
+        {place.source === 'google' ? <GoogleAttribution place={place} /> : null}
         {!horizontal ? (
           <View style={styles.bottom}>
             <Text style={styles.tag} numberOfLines={1}>

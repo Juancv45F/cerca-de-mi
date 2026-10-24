@@ -6,12 +6,12 @@
 2. Ejecutar `npm ci` desde la carpeta del proyecto.
 3. Ejecutar `npm run web` para abrir la versión web o `npm start` para obtener el QR de Expo.
 
-No se necesita `.env` para la demostración. Todos los datos de lugares están en `src/data/demo-places.ts`. Son propios y ficticios; no se consultan ni almacenan datos de Google.
+No se necesita `.env` para la demostración. Sus datos están en `src/data/demo-places.ts` y son ficticios. La opción Lugares reales consulta Google a través de Supabase; ver [configuración y pruebas](LUGARES_REALES.md).
 
 ## Recorrido de comprobación manual
 
 - Abrir el inicio y comprobar las seis categorías.
-- Seleccionar Cafeterías: deben mostrarse únicamente los dos cafés de ejemplo.
+- Elegir Demostración y seleccionar Cafeterías: deben mostrarse únicamente los dos cafés de ejemplo.
 - Buscar `CAFE BOTANICO`: debe encontrarse Café Botánico aunque no se escriban acentos.
 - Buscar un texto sin coincidencias y utilizar «Ver todos los lugares» para limpiar los filtros.
 - Cambiar entre recomendados, más cercanos y mejor calificados.
@@ -19,7 +19,7 @@ No se necesita `.env` para la demostración. Todos los datos de lugares están e
 - Alternar entre lista y vista ilustrativa del mapa.
 - Abrir Mi perfil y las dos pantallas de información de la prueba.
 - Comprobar que no se solicita ubicación automáticamente.
-- En un dispositivo propio, probar el permiso desde Mi perfil y comprobar los mensajes de permiso concedido o denegado. En web, Expo puede consultar la ubicación para solicitar el permiso; la aplicación no conserva ni envía las coordenadas.
+- En un dispositivo propio, probar el permiso y los mensajes de permiso concedido, denegado o error. En Lugares reales se envían las coordenadas a Supabase y Google; en demostración las distancias conservan su origen ficticio. Mi perfil permite borrar ubicación y resultados de la sesión.
 - Revisar el diseño con ventana estrecha y en escritorio, además de Android y Safari cuando estén disponibles.
 
 ## Comprobaciones automáticas
@@ -33,6 +33,8 @@ No se necesita `.env` para la demostración. Todos los datos de lugares están e
 
 El flujo de GitHub Actions ejecuta estas comprobaciones en los Pull Requests dirigidos a `develop` o `main`. El resultado de una exportación no demuestra que la aplicación ya fue probada en un teléfono.
 
+También se valida el PR de mapas apoyado en `feature/configuracion-inicial`. Ejecutar las exportaciones una después de otra. Expo administra `expo-env.d.ts`; se ignora en Git y los tipos globales de Expo se incluyen directamente desde `tsconfig.json`.
+
 ## Conectar los servicios en las siguientes etapas
 
 ### Supabase
@@ -43,7 +45,7 @@ Copiar a `.env` la URL y la clave pública de Supabase usando los nombres de `.e
 
 ### Google Maps y Places
 
-La próxima fase de mapas utilizará implementaciones distintas para Android y web, como indica el documento. La clave de búsqueda de Places se utilizará exclusivamente en una función de servidor. La clave pública de mapas web deberá restringirse por origen y API; también se configurarán cuotas y presupuesto.
+La búsqueda real y el mapa web están implementados; seguir [Lugares reales](LUGARES_REALES.md). Android comparte la lista y el detalle reales, con un enlace externo para abrir Google Maps. El mapa nativo integrado sigue pendiente. Las restricciones de origen y las cuotas se configuran en Google Cloud.
 
 ### Firebase y EAS
 

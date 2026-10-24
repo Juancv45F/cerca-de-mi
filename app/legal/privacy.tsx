@@ -3,19 +3,26 @@ import { LegalPage } from '@/components/LegalPage';
 export default function PrivacyScreen() {
   return (
     <LegalPage
-      title="Privacidad de la demostración"
+      title="Privacidad durante las pruebas"
       sections={[
         {
           title: 'Datos de ejemplo',
-          body: 'Los lugares, las direcciones, los perfiles y las opiniones que aparecen en esta versión son ficticios. No hay registro de usuarios ni almacenamiento de reseñas.',
+          body: 'La app distingue la demostración con datos ficticios de la búsqueda de lugares reales proporcionados por Google Maps. Todavía no hay registro de usuarios ni almacenamiento de reseñas propias.',
         },
         {
           title: 'Permiso de ubicación',
-          body: 'El permiso solo se solicita cuando eliges probarlo desde Mi perfil. El navegador puede consultar tu ubicación al solicitarlo. La aplicación no conserva ni transmite las coordenadas ni las utiliza para ordenar los ejemplos. Las distancias se calculan desde un punto de ejemplo en Condesa, Ciudad de México.',
+          body: 'El permiso se solicita al pulsar el botón de ubicación. Al buscar lugares reales, las coordenadas se envían a una función en Supabase y a Google Maps para obtener lugares cercanos. Al abrir el mapa web, Google recibe la información necesaria para mostrar la zona. La app mantiene la ubicación y los resultados solo en memoria durante la sesión, sin seguimiento en segundo plano. Puedes borrarlos desde Mi perfil. La demostración calcula sus distancias desde un punto ficticio en Condesa.',
         },
         {
           title: 'Servicios y comentarios',
-          body: 'La demostración no se conecta a servicios de mapas ni a una base de datos remota. Si se habilita un canal de comentarios, se abre un enlace externo a petición tuya y aplican las condiciones del servicio de destino. Al acceder por navegador o por un servidor de desarrollo pueden existir los registros técnicos habituales de esa conexión.',
+          body: 'Supabase aloja la función de búsqueda y un contador agregado de consultas. Nuestro código no almacena coordenadas, nombres de lugares ni respuestas de Google en la base de datos o en registros propios. Los proveedores pueden conservar registros técnicos de conexión conforme a sus políticas. Abrir Google Maps o el canal de comentarios lleva a un servicio externo.',
+          links: [
+            {
+              label: 'Política de Privacidad de Google',
+              url: 'https://policies.google.com/privacy',
+            },
+            { label: 'Privacidad de Supabase', url: 'https://supabase.com/privacy' },
+          ],
         },
         {
           title: 'Antes de la beta con cuentas',
