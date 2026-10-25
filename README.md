@@ -6,7 +6,7 @@ MVP de una aplicación para encontrar lugares cercanos por categoría y ordenarl
 
 Versión local navegable con Expo, TypeScript y Expo Router. Incluye inicio, seis categorías, búsqueda con filtros, ordenamiento, detalle del lugar y perfil. El registro y acceso utilizan Clerk, con verificación del correo, recuperación de contraseña y sesión persistente; también se permite explorar como invitado.
 
-La app muestra **solo lugares reales** mediante Supabase y Google Places (New), con ubicación bajo petición y mapa web con marcadores. Sin conexión configurada o sin ubicación se muestra el aviso correspondiente. Las calificaciones pertenecen a Google Maps; las reseñas propias todavía están pendientes.
+La app muestra **solo lugares reales** mediante Supabase y Google Places (New), con ubicación bajo petición y mapas con marcadores en web y Android. Sin conexión configurada o sin ubicación se muestra el aviso correspondiente. Los usuarios pueden editar su nombre público y crear, editar o eliminar una reseña por lugar. Las calificaciones de la comunidad y las de Google aparecen por separado; el orden usa las propias cuando existen. Ver [Perfiles, reseñas y mapa Android](docs/PERFILES_RESENAS.md).
 
 La distribución prevista es una beta privada: PWA en Firebase Hosting y APK para Android en Firebase App Distribution. En iPhone se utilizará la PWA mediante Safari.
 
@@ -23,7 +23,7 @@ La distribución prevista es una beta privada: PWA en Firebase Hosting y APK par
 - TanStack Query para la capa de consultas; ranking bayesiano y distancia Haversine.
 - ESLint, Prettier y Jest; comprobaciones de código y exportaciones mediante GitHub Actions.
 - Clerk para identidad y sesiones; Supabase para el servicio de lugares y la futura base de datos.
-- Google Places mediante Edge Function con validación y límites de consultas. Mapa web con `@vis.gl/react-google-maps`; mapa integrado de Android pendiente.
+- Google Places mediante Edge Function con validación y límites de consultas. Mapa web con `@vis.gl/react-google-maps` y mapa Android con `react-native-maps`.
 - EAS asociado para [compilar el APK](docs/COMPILAR_APK.md). Firebase y la distribución a testers siguen pendientes de asociación.
 
 ## Ramas

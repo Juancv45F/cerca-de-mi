@@ -56,3 +56,4 @@ Desktop.ini
 # Utilidades locales de preparación
 .local-setup/
 .clerk/
+supabase/.temp/

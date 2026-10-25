@@ -11,7 +11,7 @@ npx eas-cli@latest login
 npx eas-cli@latest project:info
 ```
 
-El entorno `preview` de EAS debe contener las claves públicas `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY` y `EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY`. También está configurada `EXPO_PUBLIC_GOOGLE_MAPS_WEB_KEY`, utilizada por la versión web. Estas variables ya se cargaron para la primera compilación.
+El entorno `preview` de EAS contiene las claves públicas `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`, `EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY` y `EXPO_PUBLIC_GOOGLE_MAPS_WEB_KEY`. También contiene `GOOGLE_MAPS_ANDROID_API_KEY`, usada por `app.config.js` para configurar el mapa nativo. Esta última se guarda con visibilidad sensible en EAS y se incluye en el cliente Android; está restringida al SDK, paquete y firma de la app. Ver [Mapa Android](PERFILES_RESENAS.md).
 
 Los archivos `.env` y `.env.local` no se envían con el código. Configurar o actualizar las variables públicas en el panel de EAS cuando cambien. La clave secreta de Clerk, las claves privadas de Places y `service_role` pertenecen al servidor y no se necesitan para compilar este cliente.
 
@@ -25,10 +25,10 @@ El perfil utiliza Node.js 24.22.1, distribución interna, el entorno `preview` y
 
 Al terminar correctamente, abrir el enlace de la compilación y descargar el archivo `.apk`. Copiarlo al teléfono Android y abrirlo para instalar. Verificar inicio, acceso con Clerk, solicitud de ubicación y búsqueda de lugares en el dispositivo. La compilación no sustituye estas pruebas.
 
-Para versiones posteriores, incrementar `expo.android.versionCode` en `app.json` antes de compilar. La primera versión usa `versionCode: 1` y versión visible `0.1.0`.
+Para versiones posteriores, incrementar `expo.android.versionCode` en `app.json` antes de compilar. La primera versión usó `versionCode: 1` y versión visible `0.1.0`. La entrega de perfiles, reseñas y mapa Android usa `versionCode: 2` y versión `0.2.0`.
 
 ## Alcance de la entrega
 
-La generación del APK no lo publica en Google Play ni lo distribuye a testers. Firebase App Distribution sigue pendiente de asociación. El acceso utiliza la instancia de desarrollo de Clerk vinculada y el mapa nativo integrado todavía está pendiente; Android permite abrir el lugar en Google Maps.
+La generación del APK no lo publica en Google Play ni lo distribuye a testers. Firebase App Distribution sigue pendiente de asociación. El acceso utiliza la instancia de desarrollo de Clerk vinculada. El mapa integrado de Android y las nuevas funciones de comunidad requieren probar el APK actualizado en un teléfono.
 
 Referencias: [APK con EAS Build](https://docs.expo.dev/build-reference/apk/) y [variables de entorno de EAS](https://docs.expo.dev/eas/environment-variables/).

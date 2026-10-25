@@ -18,6 +18,7 @@ export type Place = {
   reviewCount: number;
   tags: string[];
   review: { author: string; rating: number; comment: string } | null;
+  communityRating?: { average: number; count: number };
 };
 
 export type RankedPlace = Place & { distanceKm: number };

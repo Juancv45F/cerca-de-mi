@@ -46,6 +46,12 @@ export function PlaceCard({
           <Text style={styles.distance}>{formatDistance(place.distanceKm)}</Text>
         </View>
         <GoogleAttribution place={place} />
+        {place.communityRating?.count ? (
+          <Text style={{ color: colors.primary, fontSize: 12 }}>
+            Cerca de Mí: {place.communityRating.average.toFixed(1)} ★ ·{' '}
+            {place.communityRating.count} reseñas
+          </Text>
+        ) : null}
         {!horizontal ? (
           <View style={styles.bottom}>
             <Text style={styles.tag} numberOfLines={1}>

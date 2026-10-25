@@ -1,25 +1,27 @@
 import 'react-native-url-polyfill/auto';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { createClient, processLock, type SupabaseClient } from '@supabase/supabase-js';
-import { Platform } from 'react-native';
+import { useMemo } from 'react';
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { supabaseConfig } from '@/config/env';
+import { useAccount } from '@/auth/AccountProvider';
+import type { Database } from '@/types/database';
 
-let client: SupabaseClient | null = null;
+export type CommunityClient = SupabaseClient<Database>;
 
-// Adaptador de datos reservado y sin llamadas. El acceso de usuarios lo gestiona Clerk;
-// antes de utilizar datos privados habrá que integrar sus tokens con Supabase.
-export function getSupabaseClient(): SupabaseClient | null {
+export function createCommunityClient(
+  getToken: () => Promise<string | null>,
+): CommunityClient | null {
   if (!supabaseConfig.url || !supabaseConfig.anonKey) return null;
-  if (client) return client;
-  const browserOrNative = Platform.OS !== 'web' || typeof window !== 'undefined';
-  client = createClient(supabaseConfig.url, supabaseConfig.anonKey, {
+  return createClient<Database>(supabaseConfig.url, supabaseConfig.anonKey, {
+    accessToken: getToken,
     auth: {
-      storage: browserOrNative ? AsyncStorage : undefined,
-      persistSession: browserOrNative,
-      autoRefreshToken: browserOrNative,
+      persistSession: false,
+      autoRefreshToken: false,
       detectSessionInUrl: false,
-      lock: processLock,
     },
   });
-  return client;
+}
+
+export function useCommunityClient() {
+  const { getToken } = useAccount();
+  return useMemo(() => createCommunityClient(getToken), [getToken]);
 }

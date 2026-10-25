@@ -20,6 +20,7 @@ import { useLocation } from '@/hooks/useLocation';
 import { useAccount } from '@/auth/AccountProvider';
 import { useAuthAction } from '@/auth/useAuthAction';
 import { AuthMessage } from '@/components/auth/AuthField';
+import { CommunityProfile } from '@/components/CommunityProfile';
 
 export default function ProfileScreen() {
   const account = useAccount();
@@ -92,6 +93,7 @@ export default function ProfileScreen() {
           Seguir explorando
         </Button>
       </View>
+      {account.user ? <CommunityProfile /> : null}
       <View style={styles.card}>
         <SectionTitle title="Tu ubicación, tú decides" />
         <Text style={styles.body}>

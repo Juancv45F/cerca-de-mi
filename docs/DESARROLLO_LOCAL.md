@@ -41,11 +41,11 @@ También se valida el PR de mapas apoyado en `feature/configuracion-inicial`. Ej
 
 Crear el proyecto y revisar el SQL del documento antes de aplicarlo. Habrá que comprobar las políticas RLS, los permisos de modificación de campos de moderación y los disparadores de perfiles y reseñas; el SQL de planeación no se despliega automáticamente.
 
-Copiar a `.env` la URL y la clave pública de Supabase usando los nombres de `.env.example`. El acceso de usuarios utiliza Clerk: ver [Autenticación](AUTENTICACION.md). Antes de utilizar datos privados en Supabase habrá que conectar los tokens de Clerk y adaptar las políticas y los identificadores del SQL original. Las tablas de perfiles y reseñas y el consentimiento verificable siguen pendientes.
+Copiar a `.env` la URL y la clave pública de Supabase usando los nombres de `.env.example`. El acceso de usuarios utiliza Clerk: ver [Autenticación](AUTENTICACION.md). La integración con Supabase, las tablas y sus políticas están descritas en [Perfiles y reseñas](PERFILES_RESENAS.md). El SQL de referencia del documento original no se aplica automáticamente. El consentimiento verificable sigue pendiente.
 
 ### Google Maps y Places
 
-La búsqueda real y el mapa web están implementados; seguir [Lugares reales](LUGARES_REALES.md). Android comparte la lista y el detalle reales, con un enlace externo para abrir Google Maps. El mapa nativo integrado sigue pendiente. Las restricciones de origen y las cuotas se configuran en Google Cloud.
+La búsqueda real y los mapas web y Android están implementados; seguir [Lugares reales](LUGARES_REALES.md) y [Mapa Android](PERFILES_RESENAS.md). Android requiere la clave `GOOGLE_MAPS_ANDROID_API_KEY` en el entorno de compilación y un APK actualizado. Las restricciones de origen, paquete, firma y las cuotas se configuran en Google Cloud.
 
 ### Firebase y EAS
 
