@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "Cerca de Mí",
+    "slug": "cerca-de-mi",
+    "scheme": "cercademi",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F8F9F5",
+    "android": {
+      "package": "com.juancv45f.cercademi"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "lang": "es",
+      "description": "Descubre lugares cercanos por categoría, calificación y distancia con Cerca de Mí.",
+      "name": "Cerca de Mí",
+      "shortName": "Cerca de Mí",
+      "themeColor": "#173F35",
+      "backgroundColor": "#F8F9F5"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Cerca de Mí utiliza tu ubicación mientras usas la app para buscar lugares cercanos.",
+          "isAndroidBackgroundLocationEnabled": false,
+          "isAndroidForegroundServiceEnabled": false
+        }
+      ]
+    ]
+  }
+}

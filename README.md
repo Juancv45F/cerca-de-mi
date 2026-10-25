@@ -4,7 +4,9 @@ MVP de una aplicación para encontrar lugares cercanos por categoría y ordenarl
 
 ## Estado
 
-Repositorio en preparación inicial. Esta entrega establece la documentación y el flujo de trabajo con Git. El proyecto Expo y las funciones de la aplicación están pendientes de implementación.
+Versión local navegable con Expo, TypeScript y Expo Router. Incluye inicio, seis categorías, búsqueda con filtros, ordenamiento, detalle del lugar y perfil de invitado.
+
+La app muestra **solo lugares reales** mediante Supabase y Google Places (New), con ubicación bajo petición y mapa web con marcadores. Sin conexión configurada o sin ubicación se muestra el aviso correspondiente. Las calificaciones pertenecen a Google Maps; las reseñas propias todavía están pendientes.
 
 La distribución prevista es una beta privada: PWA en Firebase Hosting y APK para Android en Firebase App Distribution. En iPhone se utilizará la PWA mediante Safari.
 
@@ -13,27 +15,30 @@ La distribución prevista es una beta privada: PWA en Firebase Hosting y APK par
 - [Documento original del MVP](docs/MVP_App_Recomendacion_Lugares.md): referencia de alcance, arquitectura y fases. Sus ejemplos, precios y plantillas legales deben revisarse antes de implementarlos o publicarlos.
 - [Guía de contribución](CONTRIBUTING.md): ramas, commits y revisión de cambios.
 - [Estado y siguientes pasos](docs/ESTADO_MVP.md): avance verificable de la configuración.
+- [Validación inicial](docs/VALIDACION_INICIAL.md): comprobaciones realizadas y pendientes.
 
-## Tecnologías previstas
+## Base tecnológica
 
-- React Native con Expo, TypeScript y Expo Router para Android y web.
-- Supabase para autenticación, PostgreSQL y funciones de servidor.
-- Google Maps Platform para mapas y búsqueda de lugares.
-- Firebase Hosting para la web y Firebase App Distribution para las pruebas con APK.
+- React Native con Expo SDK 58, TypeScript y Expo Router para Android y web. Se usa SDK 58 para coincidir con Expo Go actualizado en el dispositivo de prueba.
+- TanStack Query para la capa de consultas; ranking bayesiano y distancia Haversine.
+- ESLint, Prettier y Jest; comprobaciones de código y exportaciones mediante GitHub Actions.
+- Cliente de Supabase preparado para la futura autenticación y base de datos.
+- Google Places mediante Edge Function con validación y límites de consultas. Mapa web con `@vis.gl/react-google-maps`; mapa integrado de Android pendiente.
+- Firebase y EAS pendientes de asociación para distribuir la beta.
 
 ## Ramas
 
-| Rama | Propósito |
-| --- | --- |
-| `main` | Base estable y entregas revisadas. Rama predeterminada. |
-| `develop` | Integración de funcionalidades antes de pasar a `main`. |
-| `feature/configuracion-inicial` | Proyecto Expo, estructura inicial y CI básico. |
-| `feature/login` | Autenticación, perfil y eliminación de cuenta. |
-| `feature/mapa` | Ubicación, mapas por plataforma y búsqueda de lugares. |
-| `feature/resenas-ranking` | Reseñas y orden por calidad y distancia. |
-| `feature/moderacion-legal` | Reportes, bloqueos, consentimiento y pantallas legales. |
-| `feature/pwa` | Manifest, íconos, service worker e instalación web. |
-| `feature/beta-privada` | Preparación de distribución y pruebas con usuarios invitados. |
+| Rama                            | Propósito                                                     |
+| ------------------------------- | ------------------------------------------------------------- |
+| `main`                          | Base estable y entregas revisadas. Rama predeterminada.       |
+| `develop`                       | Integración de funcionalidades antes de pasar a `main`.       |
+| `feature/configuracion-inicial` | Proyecto Expo, estructura inicial y CI básico.                |
+| `feature/login`                 | Autenticación, perfil y eliminación de cuenta.                |
+| `feature/mapa`                  | Ubicación, mapas por plataforma y búsqueda de lugares.        |
+| `feature/resenas-ranking`       | Reseñas y orden por calidad y distancia.                      |
+| `feature/moderacion-legal`      | Reportes, bloqueos, consentimiento y pantallas legales.       |
+| `feature/pwa`                   | Manifest, íconos, service worker e instalación web.           |
+| `feature/beta-privada`          | Preparación de distribución y pruebas con usuarios invitados. |
 
 Las ramas de funcionalidad parten de `develop`. Crearlas no significa que las funciones ya estén implementadas. Antes de trabajar en una rama reservada, actualizarla desde `develop`.
 
@@ -44,10 +49,34 @@ Flujo: `feature/*` → Pull Request a `develop` → Pull Request de entrega a `m
 ```bash
 git clone https://github.com/Juancv45F/cerca-de-mi.git
 cd cerca-de-mi
-git switch --track origin/feature/configuracion-inicial
+git switch --track origin/feature/mapa
+npm ci
+npm run web
 ```
 
-El siguiente trabajo es crear y validar la base Expo con Android y web, incorporar Expo Router y configurar las comprobaciones de calidad. Todavía no hay una aplicación que ejecutar ni dependencias que instalar en este repositorio.
+Requiere **Node.js 24 LTS (24.3 o posterior)** y npm. La versión se indica en `.nvmrc`.
+
+En una copia local que ya tenga esta rama, usar `git switch feature/mapa`. Esta entrega parte de la configuración inicial todavía en revisión.
+
+Para Android, ejecutar `npm run mobile` y escanear el QR desde Expo Go compatible con SDK 58. La computadora y el teléfono deben estar en la misma red Wi-Fi. [Diagnóstico de Expo Go](docs/EXPO_GO_ANDROID.md). `npm run android` abre un emulador o dispositivo conectado cuando el SDK de Android está instalado. La validación en un dispositivo real sigue pendiente.
+
+### Comprobaciones
+
+```bash
+npm run check
+npm run export:web
+npm run export:android
+```
+
+`check` ejecuta TypeScript, ESLint, Prettier y Jest. La exportación de Android comprueba el empaquetado de JavaScript y recursos; no genera un APK ni sustituye una prueba en un dispositivo.
+
+### Configuración de servicios
+
+Copiar `.env.example` a `.env` y seguir [Lugares reales](docs/LUGARES_REALES.md). La búsqueda requiere la función `nearby-places` y sus migraciones en Supabase, una clave pública de Supabase y la clave de Places guardada exclusivamente en el servidor. El registro sigue pendiente.
+
+`EXPO_PUBLIC_FEEDBACK_URL` permite configurar un enlace `https://` o `mailto:` para los comentarios de testers. Si no existe, la pantalla explica que el canal todavía está en preparación.
+
+Consultar [Configuración y pruebas locales](docs/DESARROLLO_LOCAL.md) para conocer el alcance y los siguientes pasos.
 
 ## Configuración sensible
 

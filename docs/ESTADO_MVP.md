@@ -2,9 +2,9 @@
 
 Inicio de la configuración: **23 de octubre de 2026**.
 
-## Entrega inicial
+## Entrega inicial del repositorio
 
-Esta entrega se limita a establecer el repositorio, las ramas y la documentación para comenzar el desarrollo. Consultar la lista actual de ramas y la configuración de protección en GitHub para verificar su estado remoto.
+Repositorio privado: `Juancv45F/cerca-de-mi`. Cuenta con `main`, `develop` y siete ramas de funcionalidad. La protección automática no está habilitada porque el plan de GitHub exige Pro para este repositorio privado. El flujo de Pull Request y revisión está documentado.
 
 - README con alcance y tecnologías previstas.
 - Documento de planeación original conservado como referencia.
@@ -12,22 +12,59 @@ Esta entrega se limita a establecer el repositorio, las ramas y la documentació
 - Plantilla de Pull Request.
 - Exclusiones de credenciales y artefactos generados.
 
-## Pendientes de configuración
+## Primera base de la aplicación
 
-- [ ] Crear el proyecto Expo con TypeScript y navegación Expo Router.
-- [ ] Validar arranque en Android y web.
-- [ ] Configurar ESLint, formato y CI básico en GitHub Actions.
-- [ ] Crear el proyecto Supabase y revisar las migraciones SQL de referencia.
-- [ ] Crear los proyectos de Firebase y Google Cloud con las restricciones y cuotas necesarias.
-- [ ] Añadir `.env.example` y documentar la configuración por entorno.
+- [x] Proyecto Expo con TypeScript y navegación Expo Router.
+- [x] Inicio, seis categorías, exploración, detalle y perfil de invitado.
+- [x] Datos ficticios, filtros por categoría y texto, orden por recomendación, distancia o calificación.
+- [x] Ranking bayesiano, distancia Haversine y pruebas de sus casos relevantes.
+- [x] Configuración de ESLint, Prettier, Jest y CI para web y Android.
+- [x] `.env.example` sin secretos y cliente opcional de Supabase.
+- [x] Configuraciones iniciales de Firebase Hosting y perfiles EAS.
+- [ ] Validar visualmente en navegador, Safari/PWA y Android real o emulador.
+- [ ] Resolver o evaluar las alertas transitivas registradas en [Dependencias](DEPENDENCIAS.md) antes de la beta real.
+
+Esta etapa todavía no constituye el MVP completo. Las pantallas legales describen la búsqueda real y siguen marcadas como borradores. El modo demostración de la primera entrega fue retirado a petición del usuario.
+
+## Pendientes de servicios
+
+- [x] Proyecto Supabase conectado y migraciones mínimas de contador aplicadas. El SQL de perfiles y reseñas del documento sigue pendiente de revisión.
+- [x] Claves de Google Cloud y secreto de Places configurados; una búsqueda real devuelve 20 resultados.
+- [ ] Completar Firebase, cuotas de Google y configuración de distribución.
+- [ ] Asociar el proyecto de Firebase y el proyecto EAS antes de distribuir versiones.
+- [x] Valores públicos en `.env` local ignorado; clave de Places solo en Supabase.
+
+## Búsqueda real y mapa web
+
+- [x] Ubicación solicitada al pulsar un botón, compartida solo para las búsquedas y el mapa.
+- [x] Edge Function `nearby-places` con validación, autenticación por clave publicable y límite compartido de 60 consultas/día UTC y 12/minuto.
+- [x] Lista real de hasta 20 lugares en 2 km, categorías, filtro local y orden por calificación/distancia.
+- [x] Detalle real, calificaciones atribuidas a Google Maps y enlace al establecimiento.
+- [x] Implementación del mapa web con marcadores avanzados.
+- [x] Solo resultados reales en Inicio, Explorar y Detalle, errores explícitos y borrado de ubicación/resultados de la sesión. Datos ficticios y mapa ilustrativo eliminados.
+- [x] Validación visual del mapa con la clave web y pruebas de permiso en navegador, Safari y Android.
+- [ ] Mapa nativo integrado: Android dispone de lista y detalle reales y enlace externo a Google Maps.
+
+## Compatibilidad con Expo Go y retiro de demostración
+
+- [x] El usuario actualizó Expo Go en Android y confirmó que ahora solicita SDK 58. El proyecto utiliza SDK 58 y sus versiones recomendadas de React, React Native y módulos nativos.
+- [x] Instalación reproducible con `npm ci`, dependencias verificadas por Expo y 20/20 comprobaciones de Expo Doctor. Tipos, lint, formato, 34 pruebas y exportaciones de web y Android/Hermes aprobados con SDK 58 el 24 de octubre de 2026.
+- [x] Comandos `npm run mobile` (LAN con caché limpia) y `npm run mobile:tunnel` (alternativa de red).
+- [x] Mapa ilustrativo retirado, eliminando el origen del aviso web sobre la propiedad `accessible` en un SVG.
+- [x] Inicio y exploración muestran solo resultados de Google, sin tarjetas ficticias ni selector de demostración. Sin configuración o ubicación se presenta el aviso correspondiente.
+- [ ] Volver a confirmar apertura y permiso de ubicación en el teléfono después de reiniciar el servidor con SDK 58.
+
+Pasos para el teléfono: [Expo Go en Android](EXPO_GO_ANDROID.md).
+
+Configuración, límites y comprobaciones del servicio: [Lugares reales](LUGARES_REALES.md).
 
 ## Pendientes funcionales
 
 - [ ] Autenticación, consentimiento, perfil y eliminación de cuenta.
-- [ ] Ubicación, mapa nativo, mapa web y búsqueda mediante función de servidor.
+- [ ] Completar mapa nativo y validación de ubicación/mapa web en dispositivos.
 - [ ] Reseñas y ranking por calificación y distancia.
 - [ ] Reportes, bloqueo y textos legales revisados.
 - [ ] PWA instalable y validación en Safari, Android y escritorio.
 - [ ] Distribución de prueba mediante Firebase Hosting y App Distribution.
 
-El siguiente trabajo comienza en `feature/configuracion-inicial`. La publicación en tiendas queda fuera de la beta actual.
+La base está en `feature/configuracion-inicial`; esta continuación está en `feature/mapa`, apoyada en la base todavía en revisión. Ambos cambios requieren revisión antes de integrarse en `develop`. La siguiente fase funcional es autenticación, junto con la base de datos y el consentimiento. La publicación en tiendas queda fuera de la beta actual.
