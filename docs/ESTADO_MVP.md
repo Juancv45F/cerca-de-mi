@@ -68,7 +68,7 @@ Configuración, límites y comprobaciones del servicio: [Lugares reales](LUGARES
 - [x] Reseñas propias: publicar, editar y eliminar; promedio y contador de la comunidad separados de Google y usados en el ranking.
 - [x] Mapa nativo Android con Google Maps, ubicación ya compartida y marcadores que abren el detalle.
 - [ ] Eliminación de cuenta y sus datos y consentimiento verificable.
-- [ ] Probar las funciones nuevas de comunidad y mapa del APK 0.2.0 en un dispositivo, y completar validación en Safari/web.
+- [ ] Probar las funciones nuevas de comunidad y mapa del APK corregido 0.2.1 en un dispositivo, y completar validación en Safari/web.
 - [ ] Reportes, bloqueo y textos legales revisados.
 - [ ] PWA instalable y validación en Safari, Android y escritorio.
 - [ ] Distribución de prueba mediante Firebase Hosting y App Distribution.
@@ -83,3 +83,5 @@ La base está en `feature/configuracion-inicial`, los lugares en `feature/mapa`,
 - API real: lectura de perfiles y reseñas y consulta de promedios HTTP 200; token falsificado rechazado con HTTP 401.
 - 70 pruebas en 7 suites aprobadas, con tipos, ESLint y formato. La nueva versión requiere comprobar su recorrido en el APK actualizado.
 - Ver [Perfiles, reseñas y mapa Android](PERFILES_RESENAS.md) para la configuración y los casos manuales.
+
+El usuario reportó que 0.2.0 se cierra al abrir. El fallo se reprodujo instalando el mismo APK en el emulador: R8 eliminó los constructores de Room/WorkManager necesarios para el arranque. La corrección 0.2.1 añade reglas de conservación y un control de los DEX del APK/AAB durante la compilación. Ver [Arranque de Android](ANDROID_RELEASE.md).

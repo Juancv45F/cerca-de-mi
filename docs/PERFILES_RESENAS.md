@@ -1,6 +1,6 @@
 # Perfiles, reseñas y mapa Android
 
-Versión 0.2.0, código Android 2. La versión anterior del APK (0.1.0) fue probada en un teléfono por el usuario, que confirmó su funcionamiento. Esta entrega añade funciones que requieren un APK nuevo y su propio recorrido de comprobación.
+Las funciones se incorporaron en 0.2.0, código Android 2. Ese APK presentó un cierre nativo al arrancar, reproducido en un emulador. La corrección está en 0.2.1, código Android 3: ver [diagnóstico y validación de arranque](ANDROID_RELEASE.md). La versión anterior 0.1.0 fue probada en un teléfono por el usuario, que confirmó su funcionamiento. Las funciones nuevas requieren su propio recorrido de comprobación.
 
 ## Identidad y datos
 
