@@ -3,8 +3,10 @@ import { MapPin, UserRound } from 'lucide-react-native';
 import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors } from '@/constants/theme';
+import { useAccount } from '@/auth/AccountProvider';
 
 export function AppHeader() {
+  const account = useAccount();
   const wide = useWindowDimensions().width >= 900;
   const pathname = usePathname();
   return (
@@ -48,10 +50,18 @@ export function AppHeader() {
             ))}
           </View>
         ) : null}
-        <Link href="/(tabs)/profile" asChild>
-          <Pressable accessibilityRole="link" accessibilityLabel="Mi perfil" style={styles.profile}>
+        <Link href={account.status === 'signed-in' ? '/(tabs)/profile' : '/sign-in'} asChild>
+          <Pressable
+            accessibilityRole="link"
+            accessibilityLabel={account.status === 'signed-in' ? 'Mi perfil' : 'Iniciar sesión'}
+            style={styles.profile}
+          >
             <UserRound size={18} color={colors.primary} />
-            {wide ? <Text style={styles.profileText}>Mi perfil</Text> : null}
+            {wide ? (
+              <Text style={styles.profileText}>
+                {account.status === 'signed-in' ? 'Mi perfil' : 'Iniciar sesión'}
+              </Text>
+            ) : null}
           </Pressable>
         </Link>
       </View>

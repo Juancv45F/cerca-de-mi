@@ -8,6 +8,8 @@ La auditoría inicial de npm informa **cinco alertas de severidad alta**. Dos de
 
 El ajuste temporal a SDK 57 informó 8 alertas (3 moderadas y 5 altas). Al actualizar de nuevo a SDK 58 el 24 de octubre, npm informa **5 alertas altas**. Se mantiene pendiente su revisión antes de distribuir la beta; no se fuerza una actualización que mezcle versiones incompatibles del SDK.
 
+Después de añadir Clerk el mismo día, la auditoría informa **6 alertas altas**. La alerta adicional se propaga a `@clerk/expo` por su dependencia de Expo; el informe mantiene como causas originales `node-forge` y `zod` en las herramientas de Expo. No se publica una corrección compatible en el informe actual.
+
 | Dependencia        | Utilizada por                             | Estado de la revisión                                                                                                                                        |
 | ------------------ | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `node-forge@1.4.0` | CLI de Expo y utilidades de certificados  | El aviso oficial no publica una versión corregida. Seguir la actualización del proveedor.                                                                    |

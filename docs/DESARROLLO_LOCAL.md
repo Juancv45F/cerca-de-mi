@@ -37,11 +37,11 @@ También se valida el PR de mapas apoyado en `feature/configuracion-inicial`. Ej
 
 ## Conectar los servicios en las siguientes etapas
 
-### Supabase
+### Identidad y Supabase
 
 Crear el proyecto y revisar el SQL del documento antes de aplicarlo. Habrá que comprobar las políticas RLS, los permisos de modificación de campos de moderación y los disparadores de perfiles y reseñas; el SQL de planeación no se despliega automáticamente.
 
-Copiar a `.env` la URL y la clave pública de Supabase usando los nombres de `.env.example`. La función `getSupabaseClient()` está preparada para inicializar el cliente de forma diferida. La autenticación, su ciclo de sesión y las pantallas de consentimiento todavía deben implementarse.
+Copiar a `.env` la URL y la clave pública de Supabase usando los nombres de `.env.example`. El acceso de usuarios utiliza Clerk: ver [Autenticación](AUTENTICACION.md). Antes de utilizar datos privados en Supabase habrá que conectar los tokens de Clerk y adaptar las políticas y los identificadores del SQL original. Las tablas de perfiles y reseñas y el consentimiento verificable siguen pendientes.
 
 ### Google Maps y Places
 
@@ -53,7 +53,7 @@ La búsqueda real y el mapa web están implementados; seguir [Lugares reales](LU
 
 La web utiliza salida `single` (SPA). Su plantilla HTML está en `public/index.html`; `app/+html.tsx` corresponde a las modalidades de renderizado estático o de servidor y no se utiliza en esta configuración.
 
-`eas.json` incluye un perfil `preview` para APK. Falta asociar una cuenta/proyecto EAS y validar la identidad Android `com.juancv45f.cercademi` antes de la primera distribución. El perfil de desarrollo requerirá incorporar `expo-dev-client` cuando se utilice. La instalación PWA, el service worker, los íconos definitivos y la distribución en App Distribution siguen pendientes.
+El proyecto EAS está asociado a `@juancv45f/cerca-de-mi`, con identidad Android `com.juancv45f.cercademi`. `eas.json` utiliza Node.js 24.22.1 y el entorno `preview` para generar un APK firmado con credenciales administradas por EAS. Ver [Compilar el APK](COMPILAR_APK.md). El perfil de desarrollo requerirá incorporar `expo-dev-client` cuando se utilice. La instalación PWA, el service worker, los íconos definitivos y la distribución en App Distribution siguen pendientes.
 
 ## Fuentes técnicas de la configuración
 

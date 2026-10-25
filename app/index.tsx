@@ -1,5 +1,7 @@
 import { Redirect } from 'expo-router';
+import { useAccount } from '@/auth/AccountProvider';
 
 export default function Index() {
-  return <Redirect href="/(tabs)/home" />;
+  const account = useAccount();
+  return <Redirect href={account.status === 'signed-in' ? '/(tabs)/home' : '/sign-in'} />;
 }

@@ -31,7 +31,8 @@ Esta etapa todavía no constituye el MVP completo. Las pantallas legales describ
 - [x] Proyecto Supabase conectado y migraciones mínimas de contador aplicadas. El SQL de perfiles y reseñas del documento sigue pendiente de revisión.
 - [x] Claves de Google Cloud y secreto de Places configurados; una búsqueda real devuelve 20 resultados.
 - [ ] Completar Firebase, cuotas de Google y configuración de distribución.
-- [ ] Asociar el proyecto de Firebase y el proyecto EAS antes de distribuir versiones.
+- [x] Proyecto EAS asociado a `@juancv45f/cerca-de-mi`, entorno `preview` con claves públicas y firma Android administrada por EAS.
+- [ ] Asociar Firebase antes de distribuir versiones por App Distribution.
 - [x] Valores públicos en `.env` local ignorado; clave de Places solo en Supabase.
 
 ## Búsqueda real y mapa web
@@ -60,11 +61,14 @@ Configuración, límites y comprobaciones del servicio: [Lugares reales](LUGARES
 
 ## Pendientes funcionales
 
-- [ ] Autenticación, consentimiento, perfil y eliminación de cuenta.
+- [x] Login y registro con Clerk, verificación de correo, recuperación de contraseña, persistencia de sesión y perfil con identidad real. Se conserva acceso de invitado.
+- [x] Cierre de sesión y cambio de cuenta retiran ubicación y resultados temporales.
+- [ ] Completar recorrido de acceso con una cuenta real en navegador, Safari y Expo Go Android.
+- [ ] Edición y eliminación de cuenta, datos privados en Supabase y consentimiento verificable.
 - [ ] Completar mapa nativo y validación de ubicación/mapa web en dispositivos.
 - [ ] Reseñas y ranking por calificación y distancia.
 - [ ] Reportes, bloqueo y textos legales revisados.
 - [ ] PWA instalable y validación en Safari, Android y escritorio.
 - [ ] Distribución de prueba mediante Firebase Hosting y App Distribution.
 
-La base está en `feature/configuracion-inicial`; esta continuación está en `feature/mapa`, apoyada en la base todavía en revisión. Ambos cambios requieren revisión antes de integrarse en `develop`. La siguiente fase funcional es autenticación, junto con la base de datos y el consentimiento. La publicación en tiendas queda fuera de la beta actual.
+La base está en `feature/configuracion-inicial`, los lugares en `feature/mapa` y el acceso en `feature/login`, apoyado en los mapas todavía en revisión. Los cambios requieren revisión antes de integrarse en `develop`. La siguiente fase funcional son los perfiles y reseñas en la base de datos, junto con el consentimiento y la eliminación de cuenta. La publicación en tiendas queda fuera de la beta actual.
