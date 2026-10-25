@@ -39,7 +39,8 @@ export function authErrorMessage(
   const value = error as { code?: unknown; errors?: { code?: unknown }[]; status?: number };
   if (value.status === 429) return messages.too_many_requests!;
   const code = value.errors?.[0]?.code ?? value.code;
-  return typeof code === 'string' ? (messages[code] ?? fallback) : fallback;
+  const message = typeof code === 'string' ? messages[code] : undefined;
+  return typeof message === 'string' ? message : fallback;
 }
 
 export function requireSuccess(result: { error: unknown }) {

@@ -113,11 +113,14 @@ describe('errores de acceso sin exponer datos del proveedor', () => {
     );
   });
   it('no muestra mensajes, correos ni tokens devueltos en errores desconocidos', () => {
-    const result = authErrorMessage({
-      errors: [{ code: 'unknown', message: 'private@example.com', longMessage: 'sensitive-token' }],
-    });
-    expect(result).not.toContain('private@example.com');
-    expect(result).not.toContain('sensitive-token');
-    expect(result).toContain('Inténtalo de nuevo');
+    for (const code of ['unknown', '__proto__', 'constructor', 'toString']) {
+      const result = authErrorMessage({
+        errors: [{ code, message: 'private@example.com', longMessage: 'sensitive-token' }],
+      });
+      expect(typeof result).toBe('string');
+      expect(result).not.toContain('private@example.com');
+      expect(result).not.toContain('sensitive-token');
+      expect(result).toContain('Inténtalo de nuevo');
+    }
   });
 });
