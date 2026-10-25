@@ -53,7 +53,7 @@ La búsqueda real y el mapa web están implementados; seguir [Lugares reales](LU
 
 La web utiliza salida `single` (SPA). Su plantilla HTML está en `public/index.html`; `app/+html.tsx` corresponde a las modalidades de renderizado estático o de servidor y no se utiliza en esta configuración.
 
-`eas.json` incluye un perfil `preview` para APK. Falta asociar una cuenta/proyecto EAS y validar la identidad Android `com.juancv45f.cercademi` antes de la primera distribución. El perfil de desarrollo requerirá incorporar `expo-dev-client` cuando se utilice. La instalación PWA, el service worker, los íconos definitivos y la distribución en App Distribution siguen pendientes.
+El proyecto EAS está asociado a `@juancv45f/cerca-de-mi`, con identidad Android `com.juancv45f.cercademi`. `eas.json` utiliza Node.js 24.22.1 y el entorno `preview` para generar un APK firmado con credenciales administradas por EAS. Ver [Compilar el APK](COMPILAR_APK.md). El perfil de desarrollo requerirá incorporar `expo-dev-client` cuando se utilice. La instalación PWA, el service worker, los íconos definitivos y la distribución en App Distribution siguen pendientes.
 
 ## Fuentes técnicas de la configuración
 

@@ -24,7 +24,7 @@ La distribución prevista es una beta privada: PWA en Firebase Hosting y APK par
 - ESLint, Prettier y Jest; comprobaciones de código y exportaciones mediante GitHub Actions.
 - Clerk para identidad y sesiones; Supabase para el servicio de lugares y la futura base de datos.
 - Google Places mediante Edge Function con validación y límites de consultas. Mapa web con `@vis.gl/react-google-maps`; mapa integrado de Android pendiente.
-- Firebase y EAS pendientes de asociación para distribuir la beta.
+- EAS asociado para [compilar el APK](docs/COMPILAR_APK.md). Firebase y la distribución a testers siguen pendientes de asociación.
 
 ## Ramas
 

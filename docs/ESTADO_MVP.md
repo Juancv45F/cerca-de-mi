@@ -31,7 +31,8 @@ Esta etapa todavía no constituye el MVP completo. Las pantallas legales describ
 - [x] Proyecto Supabase conectado y migraciones mínimas de contador aplicadas. El SQL de perfiles y reseñas del documento sigue pendiente de revisión.
 - [x] Claves de Google Cloud y secreto de Places configurados; una búsqueda real devuelve 20 resultados.
 - [ ] Completar Firebase, cuotas de Google y configuración de distribución.
-- [ ] Asociar el proyecto de Firebase y el proyecto EAS antes de distribuir versiones.
+- [x] Proyecto EAS asociado a `@juancv45f/cerca-de-mi`, entorno `preview` con claves públicas y firma Android administrada por EAS.
+- [ ] Asociar Firebase antes de distribuir versiones por App Distribution.
 - [x] Valores públicos en `.env` local ignorado; clave de Places solo en Supabase.
 
 ## Búsqueda real y mapa web
