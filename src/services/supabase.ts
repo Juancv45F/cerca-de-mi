@@ -6,7 +6,8 @@ import { supabaseConfig } from '@/config/env';
 
 let client: SupabaseClient | null = null;
 
-// Se inicializará al implementar autenticación; Places utiliza una función de servidor.
+// Adaptador de datos reservado y sin llamadas. El acceso de usuarios lo gestiona Clerk;
+// antes de utilizar datos privados habrá que integrar sus tokens con Supabase.
 export function getSupabaseClient(): SupabaseClient | null {
   if (!supabaseConfig.url || !supabaseConfig.anonKey) return null;
   if (client) return client;

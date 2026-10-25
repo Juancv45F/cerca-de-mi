@@ -37,11 +37,11 @@ También se valida el PR de mapas apoyado en `feature/configuracion-inicial`. Ej
 
 ## Conectar los servicios en las siguientes etapas
 
-### Supabase
+### Identidad y Supabase
 
 Crear el proyecto y revisar el SQL del documento antes de aplicarlo. Habrá que comprobar las políticas RLS, los permisos de modificación de campos de moderación y los disparadores de perfiles y reseñas; el SQL de planeación no se despliega automáticamente.
 
-Copiar a `.env` la URL y la clave pública de Supabase usando los nombres de `.env.example`. La función `getSupabaseClient()` está preparada para inicializar el cliente de forma diferida. La autenticación, su ciclo de sesión y las pantallas de consentimiento todavía deben implementarse.
+Copiar a `.env` la URL y la clave pública de Supabase usando los nombres de `.env.example`. El acceso de usuarios utiliza Clerk: ver [Autenticación](AUTENTICACION.md). Antes de utilizar datos privados en Supabase habrá que conectar los tokens de Clerk y adaptar las políticas y los identificadores del SQL original. Las tablas de perfiles y reseñas y el consentimiento verificable siguen pendientes.
 
 ### Google Maps y Places
 

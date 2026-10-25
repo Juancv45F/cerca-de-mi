@@ -14,5 +14,6 @@ module.exports = {
     '^expo-modules-core/(.*)$': `${modulesCoreDirectory}/$1`,
   },
   testPathIgnorePatterns: ['/node_modules/', '/.local-setup/'],
+  modulePathIgnorePatterns: ['<rootDir>/.local-setup/'],
   collectCoverageFrom: ['src/utils/**/*.ts', 'src/services/places.service.ts'],
 };

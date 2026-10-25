@@ -7,7 +7,7 @@ export default function TermsScreen() {
       sections={[
         {
           title: 'Una versión para explorar',
-          body: 'Esta versión permite buscar lugares reales por categoría con Google Maps. Crear cuentas y publicar reseñas todavía está en desarrollo.',
+          body: 'Esta versión permite buscar lugares reales por categoría con Google Maps y crear una cuenta o iniciar sesión con Clerk. Publicar reseñas propias todavía está en desarrollo. También puedes explorar como invitado.',
         },
         {
           title: 'Fuentes de información',

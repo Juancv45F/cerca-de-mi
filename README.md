@@ -4,7 +4,7 @@ MVP de una aplicación para encontrar lugares cercanos por categoría y ordenarl
 
 ## Estado
 
-Versión local navegable con Expo, TypeScript y Expo Router. Incluye inicio, seis categorías, búsqueda con filtros, ordenamiento, detalle del lugar y perfil de invitado.
+Versión local navegable con Expo, TypeScript y Expo Router. Incluye inicio, seis categorías, búsqueda con filtros, ordenamiento, detalle del lugar y perfil. El registro y acceso utilizan Clerk, con verificación del correo, recuperación de contraseña y sesión persistente; también se permite explorar como invitado.
 
 La app muestra **solo lugares reales** mediante Supabase y Google Places (New), con ubicación bajo petición y mapa web con marcadores. Sin conexión configurada o sin ubicación se muestra el aviso correspondiente. Las calificaciones pertenecen a Google Maps; las reseñas propias todavía están pendientes.
 
@@ -22,7 +22,7 @@ La distribución prevista es una beta privada: PWA en Firebase Hosting y APK par
 - React Native con Expo SDK 58, TypeScript y Expo Router para Android y web. Se usa SDK 58 para coincidir con Expo Go actualizado en el dispositivo de prueba.
 - TanStack Query para la capa de consultas; ranking bayesiano y distancia Haversine.
 - ESLint, Prettier y Jest; comprobaciones de código y exportaciones mediante GitHub Actions.
-- Cliente de Supabase preparado para la futura autenticación y base de datos.
+- Clerk para identidad y sesiones; Supabase para el servicio de lugares y la futura base de datos.
 - Google Places mediante Edge Function con validación y límites de consultas. Mapa web con `@vis.gl/react-google-maps`; mapa integrado de Android pendiente.
 - Firebase y EAS pendientes de asociación para distribuir la beta.
 
@@ -49,14 +49,14 @@ Flujo: `feature/*` → Pull Request a `develop` → Pull Request de entrega a `m
 ```bash
 git clone https://github.com/Juancv45F/cerca-de-mi.git
 cd cerca-de-mi
-git switch --track origin/feature/mapa
+git switch --track origin/feature/login
 npm ci
 npm run web
 ```
 
 Requiere **Node.js 24 LTS (24.3 o posterior)** y npm. La versión se indica en `.nvmrc`.
 
-En una copia local que ya tenga esta rama, usar `git switch feature/mapa`. Esta entrega parte de la configuración inicial todavía en revisión.
+En una copia local que ya tenga esta rama, usar `git switch feature/login`. Esta entrega parte de la búsqueda y los mapas todavía en revisión.
 
 Para Android, ejecutar `npm run mobile` y escanear el QR desde Expo Go compatible con SDK 58. La computadora y el teléfono deben estar en la misma red Wi-Fi. [Diagnóstico de Expo Go](docs/EXPO_GO_ANDROID.md). `npm run android` abre un emulador o dispositivo conectado cuando el SDK de Android está instalado. La validación en un dispositivo real sigue pendiente.
 
@@ -72,7 +72,7 @@ npm run export:android
 
 ### Configuración de servicios
 
-Copiar `.env.example` a `.env` y seguir [Lugares reales](docs/LUGARES_REALES.md). La búsqueda requiere la función `nearby-places` y sus migraciones en Supabase, una clave pública de Supabase y la clave de Places guardada exclusivamente en el servidor. El registro sigue pendiente.
+Copiar `.env.example` a `.env` y seguir [Lugares reales](docs/LUGARES_REALES.md). La búsqueda requiere la función `nearby-places` y sus migraciones en Supabase, una clave pública de Supabase y la clave de Places guardada exclusivamente en el servidor. Para registro y acceso, seguir [Autenticación con Clerk](docs/AUTENTICACION.md); se utiliza la clave publicable de la aplicación de desarrollo vinculada.
 
 `EXPO_PUBLIC_FEEDBACK_URL` permite configurar un enlace `https://` o `mailto:` para los comentarios de testers. Si no existe, la pantalla explica que el canal todavía está en preparación.
 

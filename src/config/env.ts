@@ -14,3 +14,5 @@ export const livePlacesConfigured =
   /^sb_publishable_/.test(supabaseConfig.anonKey);
 
 export const googleMapsWebKey = process.env.EXPO_PUBLIC_GOOGLE_MAPS_WEB_KEY?.trim() ?? '';
+
+export const clerkPublishableKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY?.trim() ?? '';

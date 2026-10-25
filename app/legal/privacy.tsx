@@ -7,7 +7,12 @@ export default function PrivacyScreen() {
       sections={[
         {
           title: 'Lugares y calificaciones',
-          body: 'Los nombres, direcciones y calificaciones de los establecimientos son proporcionados por Google Maps. Todavía no hay registro de usuarios ni almacenamiento de reseñas propias.',
+          body: 'Los nombres, direcciones y calificaciones de los establecimientos son proporcionados por Google Maps. Puedes explorar como invitado o crear una cuenta. Todavía no se almacenan reseñas propias.',
+        },
+        {
+          title: 'Tu cuenta y el acceso',
+          body: 'Clerk gestiona el correo, las credenciales y las sesiones de la cuenta, incluida la verificación del correo y la recuperación de contraseña. La app envía esos datos a Clerk para completar el acceso. En Android el token de sesión se conserva en el almacenamiento seguro del dispositivo; en web lo administra el SDK de Clerk. Al cerrar sesión se retiran de la app la ubicación y los resultados temporales. Cerrar sesión no elimina la cuenta.',
+          links: [{ label: 'Privacidad de Clerk', url: 'https://clerk.com/legal/privacy' }],
         },
         {
           title: 'Permiso de ubicación',
@@ -25,7 +30,7 @@ export default function PrivacyScreen() {
           ],
         },
         {
-          title: 'Antes de la beta con cuentas',
+          title: 'Antes de distribuir la beta',
           body: 'Se completará la identidad del responsable, su contacto, las finalidades y los plazos de conservación. También se documentarán los proveedores, los derechos sobre tus datos y la eliminación de cuenta antes de solicitar información real.',
         },
       ]}

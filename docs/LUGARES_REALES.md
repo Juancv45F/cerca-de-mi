@@ -14,7 +14,7 @@ En Android están implementados lista y detalle reales, pero el mapa integrado e
 
 ## Servidor
 
-La función `nearby-places` y las dos migraciones de `supabase/migrations/` se desplegaron en el proyecto Supabase conectado el 24 de octubre de 2026. No hay que pegar SQL ni desplegarlas otra vez en ese proyecto. El SQL del documento de planeación no se ha aplicado; perfiles, autenticación y reseñas siguen pendientes.
+La función `nearby-places` y las dos migraciones de `supabase/migrations/` se desplegaron en el proyecto Supabase conectado el 24 de octubre de 2026. No hay que pegar SQL ni desplegarlas otra vez en ese proyecto. El SQL del documento de planeación no se ha aplicado; perfiles y reseñas siguen pendientes. El acceso de usuarios utiliza [Clerk](AUTENTICACION.md).
 
 Para reproducir en otro proyecto, aplicar ambas migraciones en orden, configurar el secreto `GOOGLE_PLACES_API_KEY` y desplegar `nearby-places` con Supabase. La configuración `verify_jwt = false` es intencional: `@supabase/server` verifica la clave publicable de cada solicitud, porque las claves `sb_publishable_` no son JWT. No se admite una llamada sin clave válida. El contador solo puede ejecutarse con `service_role`, desde la función.
 

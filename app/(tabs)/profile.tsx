@@ -8,6 +8,8 @@ import {
   MessageSquare,
   ShieldCheck,
   UserRound,
+  LogIn,
+  LogOut,
 } from 'lucide-react-native';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Screen } from '@/components/Screen';
@@ -15,8 +17,13 @@ import { Button, SectionTitle } from '@/components/ui';
 import { colors } from '@/constants/theme';
 import { feedbackUrl } from '@/config/env';
 import { useLocation } from '@/hooks/useLocation';
+import { useAccount } from '@/auth/AccountProvider';
+import { useAuthAction } from '@/auth/useAuthAction';
+import { AuthMessage } from '@/components/auth/AuthField';
 
 export default function ProfileScreen() {
+  const account = useAccount();
+  const signOutAction = useAuthAction();
   const location = useLocation();
   const [feedbackMessage, setFeedbackMessage] = useState('');
 
@@ -41,12 +48,46 @@ export default function ProfileScreen() {
           <UserRound size={38} strokeWidth={1.5} color={colors.primary} />
         </View>
         <Text accessibilityRole="header" style={styles.title}>
-          Tu barrio te espera.
+          {account.user ? `Hola, ${account.user.name}.` : 'Tu barrio te espera.'}
         </Text>
         <Text style={styles.description}>
-          Estás explorando como invitado. Puedes descubrir lugares y conocer las categorías de Cerca
-          de Mí.
+          {account.user
+            ? account.user.email
+            : 'Estás explorando como invitado. Inicia sesión o crea tu cuenta para tener tu propio perfil.'}
         </Text>
+        {account.status === 'signed-in' ? (
+          <>
+            <Text style={styles.success}>Sesión iniciada</Text>
+            <Button
+              secondary
+              icon={LogOut}
+              loading={signOutAction.busy}
+              onPress={() => {
+                void signOutAction.run(account.signOut);
+              }}
+            >
+              Cerrar sesión
+            </Button>
+            <AuthMessage>{signOutAction.error}</AuthMessage>
+          </>
+        ) : (
+          <>
+            <Button
+              icon={LogIn}
+              disabled={account.status === 'loading'}
+              onPress={() => router.push('/sign-in')}
+            >
+              Iniciar sesión
+            </Button>
+            <Button
+              secondary
+              disabled={account.status === 'loading'}
+              onPress={() => router.push('/sign-up')}
+            >
+              Crear mi cuenta
+            </Button>
+          </>
+        )}
         <Button icon={Compass} onPress={() => router.push('/(tabs)/explore')}>
           Seguir explorando
         </Button>
@@ -90,13 +131,6 @@ export default function ProfileScreen() {
             segura.
           </Text>
         ) : null}
-      </View>
-      <View style={styles.card}>
-        <SectionTitle title="Lo que viene para tu cuenta" />
-        <Text style={styles.body}>
-          Crear un perfil, iniciar sesión y compartir reseñas serán los siguientes pasos. Por ahora
-          no se crean cuentas ni se guardan opiniones.
-        </Text>
       </View>
       <View style={styles.card}>
         <SectionTitle title="Acerca de esta versión" />
