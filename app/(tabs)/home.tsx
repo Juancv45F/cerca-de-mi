@@ -26,6 +26,7 @@ import { categories } from '@/constants/categories';
 import { colors } from '@/constants/theme';
 import { usePlaces } from '@/hooks/usePlaces';
 import { useLocation } from '@/hooks/useLocation';
+import { CommunityNotice } from '@/components/CommunityNotice';
 
 export default function HomeScreen() {
   const [query, setQuery] = useState('');
@@ -40,6 +41,12 @@ export default function HomeScreen() {
 
   return (
     <Screen>
+      <CommunityNotice
+        error={results.communityError}
+        retry={() => {
+          void results.refreshCommunity();
+        }}
+      />
       <View style={[styles.hero, wide && styles.heroWide]}>
         <View style={[styles.heroCopy, wide && { flex: 1.15 }]}>
           <View style={styles.eyebrow}>

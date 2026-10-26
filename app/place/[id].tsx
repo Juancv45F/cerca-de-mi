@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowLeft, MapPin, MessageSquare, Star } from 'lucide-react-native';
+import { ArrowLeft, MapPin, Star } from 'lucide-react-native';
 import {
   ActivityIndicator,
   Linking,
@@ -14,7 +14,8 @@ import {
 import { AppHeader } from '@/components/AppHeader';
 import { PlaceArt } from '@/components/PlaceArt';
 import { Screen } from '@/components/Screen';
-import { Button, SectionTitle } from '@/components/ui';
+import { Button } from '@/components/ui';
+import { CommunityReviews } from '@/components/CommunityReviews';
 import { getCategory } from '@/constants/categories';
 import { colors } from '@/constants/theme';
 import { formatDistance, haversineKm } from '@/utils/distance';
@@ -108,39 +109,7 @@ export default function PlaceScreen() {
               </View>
             </View>
             <View style={styles.card}>
-              <SectionTitle title="Reseñas de Cerca de Mí" />
-              {place.review ? (
-                <View style={{ gap: 13 }}>
-                  <Text style={styles.author}>{place.review.author}</Text>
-                  <View
-                    style={styles.rating}
-                    accessible
-                    accessibilityLabel={`${place.review.rating} de 5 estrellas`}
-                  >
-                    {Array.from({ length: 5 }, (_, index) => (
-                      <Star
-                        key={index}
-                        size={15}
-                        color="#AD7E34"
-                        fill={index < place.review!.rating ? '#E5AC5D' : 'transparent'}
-                      />
-                    ))}
-                  </View>
-                  <Text style={styles.description}>{place.review.comment}</Text>
-                </View>
-              ) : (
-                <Text style={styles.description}>
-                  Las reseñas de nuestra comunidad estarán disponibles en una próxima etapa. La
-                  calificación mostrada arriba pertenece a Google Maps.
-                </Text>
-              )}
-              <View style={styles.reviewNote}>
-                <MessageSquare size={18} color={colors.primary} />
-                <Text style={[styles.note, { flex: 1 }]}>
-                  La publicación y edición de tus reseñas se habilitarán después del registro de
-                  cuentas.
-                </Text>
-              </View>
+              <CommunityReviews placeId={place.googlePlaceId} />
             </View>
           </View>
           <View style={[{ gap: 20 }, wide && { width: 320 }]}>

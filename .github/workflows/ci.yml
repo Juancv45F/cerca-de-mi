@@ -2,7 +2,7 @@ name: Calidad del MVP
 
 on:
   pull_request:
-    branches: [main, develop, feature/configuracion-inicial, feature/mapa]
+    branches: [main, develop, feature/configuracion-inicial, feature/mapa, feature/login]
   push:
     branches: [main, develop]
 

@@ -24,7 +24,15 @@ export function rankPlaces(
     )
     .map((place) => ({ ...place, distanceKm: haversineKm(origin, place.coordinates) }));
   if (sort === 'distance') return places.sort((a, b) => a.distanceKm - b.distanceKm);
+  const scoreInputs = places.map((place) => ({
+    ...place,
+    ratingAvg: place.communityRating?.count ? place.communityRating.average : place.ratingAvg,
+    reviewCount: place.communityRating?.count ? place.communityRating.count : place.reviewCount,
+    original: place,
+  }));
   if (sort === 'rating')
-    return places.sort((a, b) => b.ratingAvg - a.ratingAvg || b.reviewCount - a.reviewCount);
-  return sortByScore(places);
+    return scoreInputs
+      .sort((a, b) => b.ratingAvg - a.ratingAvg || b.reviewCount - a.reviewCount)
+      .map((place) => place.original);
+  return sortByScore(scoreInputs).map((place) => place.original);
 }

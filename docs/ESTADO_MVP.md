@@ -44,7 +44,7 @@ Esta etapa todavía no constituye el MVP completo. Las pantallas legales describ
 - [x] Implementación del mapa web con marcadores avanzados.
 - [x] Solo resultados reales en Inicio, Explorar y Detalle, errores explícitos y borrado de ubicación/resultados de la sesión. Datos ficticios y mapa ilustrativo eliminados.
 - [x] Validación visual del mapa con la clave web y pruebas de permiso en navegador, Safari y Android.
-- [ ] Mapa nativo integrado: Android dispone de lista y detalle reales y enlace externo a Google Maps.
+- [x] Mapa Android integrado en la entrega 0.2.0; falta comprobar su visualización en el APK nuevo.
 
 ## Compatibilidad con Expo Go y retiro de demostración
 
@@ -64,11 +64,24 @@ Configuración, límites y comprobaciones del servicio: [Lugares reales](LUGARES
 - [x] Login y registro con Clerk, verificación de correo, recuperación de contraseña, persistencia de sesión y perfil con identidad real. Se conserva acceso de invitado.
 - [x] Cierre de sesión y cambio de cuenta retiran ubicación y resultados temporales.
 - [ ] Completar recorrido de acceso con una cuenta real en navegador, Safari y Expo Go Android.
-- [ ] Edición y eliminación de cuenta, datos privados en Supabase y consentimiento verificable.
-- [ ] Completar mapa nativo y validación de ubicación/mapa web en dispositivos.
-- [ ] Reseñas y ranking por calificación y distancia.
+- [x] Perfiles persistentes y edición del nombre público en Supabase, conectados a Clerk con permisos por propietario y emisor.
+- [x] Reseñas propias: publicar, editar y eliminar; promedio y contador de la comunidad separados de Google y usados en el ranking.
+- [x] Mapa nativo Android con Google Maps, ubicación ya compartida y marcadores que abren el detalle.
+- [ ] Eliminación de cuenta y sus datos y consentimiento verificable.
+- [ ] Probar las funciones nuevas de comunidad y mapa del APK corregido 0.2.1 en un dispositivo, y completar validación en Safari/web.
 - [ ] Reportes, bloqueo y textos legales revisados.
 - [ ] PWA instalable y validación en Safari, Android y escritorio.
 - [ ] Distribución de prueba mediante Firebase Hosting y App Distribution.
 
-La base está en `feature/configuracion-inicial`, los lugares en `feature/mapa` y el acceso en `feature/login`, apoyado en los mapas todavía en revisión. Los cambios requieren revisión antes de integrarse en `develop`. La siguiente fase funcional son los perfiles y reseñas en la base de datos, junto con el consentimiento y la eliminación de cuenta. La publicación en tiendas queda fuera de la beta actual.
+La base está en `feature/configuracion-inicial`, los lugares en `feature/mapa`, el acceso en `feature/login` y los perfiles, reseñas y mapa Android en `feature/resenas-ranking`. Los cambios requieren revisión antes de integrarse en `develop`. Las siguientes fases incluyen moderación, consentimiento, eliminación de cuenta, PWA y distribución con Firebase. La publicación en tiendas queda fuera de la beta actual.
+
+## Perfiles, reseñas y mapa Android — 25 de octubre de 2026
+
+- El usuario probó el APK 0.1.0 y confirmó su funcionamiento en el teléfono.
+- Tablas `profiles` y `reviews`, restricciones, permisos por columna, RLS y consulta de promedios aplicados en Supabase. Sesiones de Clerk con `role: authenticated`; el usuario confirmó el proveedor y las restricciones de la clave de Maps Android.
+- Pruebas SQL con dos autores e invitado aprobadas y revertidas, sin cuentas ni datos de prueba persistidos. Asesor de rendimiento sin avisos; seguridad sin problemas nuevos, con el aviso informativo ya existente sobre el contador privado bloqueado a clientes.
+- API real: lectura de perfiles y reseñas y consulta de promedios HTTP 200; token falsificado rechazado con HTTP 401.
+- 70 pruebas en 7 suites aprobadas, con tipos, ESLint y formato. La nueva versión requiere comprobar su recorrido en el APK actualizado.
+- Ver [Perfiles, reseñas y mapa Android](PERFILES_RESENAS.md) para la configuración y los casos manuales.
+
+El usuario reportó que 0.2.0 se cierra al abrir. El fallo se reprodujo instalando el mismo APK en el emulador: R8 eliminó los constructores de Room/WorkManager necesarios para el arranque. La corrección 0.2.1 añade reglas de conservación y un control de los DEX del APK/AAB durante la compilación. Ver [Arranque de Android](ANDROID_RELEASE.md).

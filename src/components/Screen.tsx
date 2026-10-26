@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import Constants from 'expo-constants';
 import { ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { colors } from '@/constants/theme';
 
@@ -13,7 +14,9 @@ export function Screen({ children }: { children: ReactNode }) {
       <View style={[styles.content, { paddingHorizontal: wide ? 36 : 20 }]}>{children}</View>
       <View style={styles.footer}>
         <Text style={styles.footerText}>Cerca de Mí · Un buen lugar para empezar.</Text>
-        <Text style={styles.footerNote}>Versión de pruebas 0.1</Text>
+        <Text style={styles.footerNote}>
+          Versión de pruebas {Constants.expoConfig?.version ?? 'en desarrollo'}
+        </Text>
       </View>
     </ScrollView>
   );

@@ -7,11 +7,11 @@ export default function TermsScreen() {
       sections={[
         {
           title: 'Una versión para explorar',
-          body: 'Esta versión permite buscar lugares reales por categoría con Google Maps y crear una cuenta o iniciar sesión con Clerk. Publicar reseñas propias todavía está en desarrollo. También puedes explorar como invitado.',
+          body: 'Esta versión permite buscar lugares reales por categoría con Google Maps, crear una cuenta o iniciar sesión con Clerk y publicar, editar o eliminar una reseña propia por lugar. También puedes explorar y leer opiniones como invitado.',
         },
         {
           title: 'Fuentes de información',
-          body: 'Los nombres, direcciones y calificaciones proceden de Google Maps; las opiniones no pertenecen a la comunidad de Cerca de Mí. Comprueba directamente con el establecimiento horarios, disponibilidad y dirección antes de desplazarte. Las distancias son en línea recta. El uso de Google Maps está sujeto también a sus condiciones adicionales y política de privacidad.',
+          body: 'Los datos y calificaciones de Google Maps se identifican por su atribución. Las opiniones de Cerca de Mí pertenecen a sus autores y aparecen por separado. El orden recomendado utiliza las calificaciones de nuestra comunidad cuando existen; en los demás lugares utiliza las de Google Maps. Comprueba directamente con el establecimiento horarios, disponibilidad y dirección antes de desplazarte. Las distancias son en línea recta. Google Maps tiene sus propias condiciones adicionales y política de privacidad.',
           links: [
             {
               label: 'Condiciones adicionales de Google Maps',

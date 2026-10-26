@@ -6,10 +6,14 @@ import { searchLivePlaces } from '@/services/live-places.service';
 import { livePlacesConfigured } from '@/config/env';
 import { useLocation } from './useLocation';
 import type { PlaceFilters } from '@/types/place';
+import { useCommunityClient } from '@/services/supabase';
+import { ratingStats } from '@/services/community.service';
+import { requireCommunity } from './useCommunity';
 
 export function usePlaces(filters: PlaceFilters) {
   const { coordinates } = useLocation();
   const client = useQueryClient();
+  const community = useCommunityClient();
   const [focused, setFocused] = useState(false);
   useFocusEffect(
     useCallback(() => {
@@ -32,8 +36,28 @@ export function usePlaces(filters: PlaceFilters) {
     refetchOnWindowFocus: false,
     refetchOnReconnect: false,
   });
+  const placeIds = (result.data ?? []).map((place) => place.googlePlaceId);
+  const ratings = useQuery({
+    queryKey: ['community', 'place-ratings', placeIds],
+    queryFn: ({ signal }) => ratingStats(requireCommunity(community), placeIds, signal),
+    enabled: !!community && focused && placeIds.length > 0 && !!coordinates,
+    staleTime: 30000,
+    gcTime: 300000,
+    retry: false,
+  });
+  const withCommunity = (result.data ?? []).map((place) => {
+    const own = ratings.data?.find((row) => row.google_place_id === place.googlePlaceId);
+    return {
+      ...place,
+      communityRating: own
+        ? { average: Number(own.rating_avg), count: Number(own.review_count) }
+        : undefined,
+    };
+  });
   return {
     ...result,
-    data: coordinates ? rankPlaces(result.data ?? [], coordinates, filters) : [],
+    communityError: ratings.error,
+    refreshCommunity: ratings.refetch,
+    data: coordinates ? rankPlaces(withCommunity, coordinates, filters) : [],
   };
 }

@@ -44,11 +44,11 @@ Sin clave de Clerk la app permite explorar como invitado y explica que el acceso
 
 ## Relación con Supabase y alcance
 
-No había flujos de autenticación activos en el código de esta app: solo existe un adaptador de Supabase sin llamadas. La búsqueda continúa mediante `nearby-places`, autenticada por la clave publicable del proyecto y con los límites existentes.
+Clerk administra el acceso y Supabase acepta sus tokens mediante el proveedor de terceros configurado. El cliente usa `accessToken` de la sesión de Clerk, sin una segunda sesión de Supabase ni plantillas JWT antiguas. La búsqueda de Google continúa mediante `nearby-places` con la clave publicable y los límites existentes.
 
-El login de la interfaz no convierte esa función pública en un servicio privado. Para perfiles persistentes y reseñas habrá que habilitar la integración oficial Clerk/Supabase, enviar el token de Clerk y diseñar RLS con el identificador de Clerk. El SQL original basado en UUID de `auth.users` no debe aplicarse sin adaptar ese modelo. Esta entrega no crea esas tablas ni cambia sus permisos.
+Las tablas de perfiles y reseñas ya utilizan el identificador de texto de Clerk y políticas RLS por propietario y emisor. La identidad, el correo y las contraseñas permanecen en Clerk. Ver [Perfiles y reseñas](PERFILES_RESENAS.md). El SQL original basado en UUID de `auth.users` no se aplicó. La búsqueda de Google sigue siendo pública; los permisos de escritura de la comunidad son independientes.
 
-Quedan pendientes edición y eliminación de cuenta desde la app, reseñas, integración de datos privados con Supabase, consentimiento legal verificable y revisión de los textos antes de distribuir la beta. La casilla del registro es una confirmación de lectura en la interfaz; no sustituye el registro de consentimiento del servidor. No se configuró producción.
+El nombre público se edita desde Mi perfil y las reseñas desde el detalle del lugar. Quedan pendientes eliminación de cuenta y sus datos, consentimiento legal verificable, moderación y revisión de los textos antes de distribuir la beta. La casilla del registro es una confirmación de lectura en la interfaz; no sustituye el registro de consentimiento del servidor. No se configuró producción.
 
 ## Validación del 24 de octubre de 2026
 

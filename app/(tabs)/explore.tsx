@@ -21,6 +21,7 @@ import { colors } from '@/constants/theme';
 import { usePlaces } from '@/hooks/usePlaces';
 import { useLocation } from '@/hooks/useLocation';
 import type { SortOrder } from '@/types/place';
+import { CommunityNotice } from '@/components/CommunityNotice';
 
 export default function ExploreScreen() {
   const params = useLocalSearchParams<{ category?: string; q?: string }>();
@@ -37,6 +38,8 @@ export default function ExploreScreen() {
     error,
     isFetching,
     refetch,
+    communityError,
+    refreshCommunity,
   } = usePlaces({ category: category?.id, query, sort });
 
   function resetFilters() {
@@ -46,6 +49,12 @@ export default function ExploreScreen() {
 
   return (
     <Screen>
+      <CommunityNotice
+        error={communityError}
+        retry={() => {
+          void refreshCommunity();
+        }}
+      />
       <View style={{ gap: 15 }}>
         <Pressable
           accessibilityRole="link"
@@ -229,7 +238,7 @@ export default function ExploreScreen() {
             Los recomendados combinan la calificación, la cantidad de opiniones y la distancia. Así,
             una sola reseña no pesa lo mismo que muchas buenas experiencias.
             {
-              ' Por ahora se usan las calificaciones de Google Maps. Las reseñas de la comunidad de Cerca de Mí se incorporarán después.'
+              ' Se usan las calificaciones de Cerca de Mí cuando hay reseñas de nuestra comunidad. En lugares sin reseñas propias se usan las calificaciones de Google Maps. Cada fuente se muestra por separado.'
             }
           </Text>
         </View>
