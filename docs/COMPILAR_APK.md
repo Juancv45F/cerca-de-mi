@@ -25,9 +25,9 @@ El perfil utiliza Node.js 24.22.1, distribución interna, el entorno `preview` y
 
 Al terminar correctamente, abrir el enlace de la compilación y descargar el archivo `.apk`. Copiarlo al teléfono Android y abrirlo para instalar. Verificar inicio, acceso con Clerk, solicitud de ubicación y búsqueda de lugares en el dispositivo. La compilación no sustituye estas pruebas.
 
-Para versiones posteriores, incrementar `expo.android.versionCode` en `app.json` antes de compilar. La primera versión usó `versionCode: 1` y versión visible `0.1.0`. La entrega inicial de perfiles, reseñas y mapa Android usó `versionCode: 2` y versión `0.2.0`; ese APK falló al arrancar. La corrección usa `versionCode: 3` y versión `0.2.1`. Ver [verificación de arranque](ANDROID_RELEASE.md).
+Para versiones posteriores, incrementar `expo.android.versionCode` en `app.json` antes de compilar. La primera versión usó `versionCode: 1` y versión visible `0.1.0`. La entrega inicial de perfiles, reseñas y mapa Android usó `versionCode: 2` y versión `0.2.0`; ese APK falló al arrancar. La corrección usó `versionCode: 3` y versión `0.2.1`. La versión actual usa `versionCode: 4` y versión `0.3.0`. Ver [verificación de arranque](ANDROID_RELEASE.md).
 
-EAS comprueba los constructores nativos de WorkManager mediante `eas-build-on-success`. Después de descargar, también se puede ejecutar `npm run verify:android-release -- build/CercaDeMi-0.2.1.apk`. Completar un arranque real antes de entregar el archivo.
+EAS comprueba los constructores nativos de WorkManager mediante `eas-build-on-success`. Después de descargar, también se puede ejecutar `npm run verify:android-release -- build/CercaDeMi-0.3.0.apk`. Completar un arranque real antes de entregar el archivo.
 
 ## Alcance de la entrega
 

@@ -1,6 +1,6 @@
 # Cerca de Mí
 
-MVP de una aplicación para encontrar lugares cercanos por categoría y ordenarlos por calificación y distancia. Nombre provisional del proyecto: **Cerca de Mí**.
+**Cerca de Mí**: aplicación para encontrar lugares cercanos por categoría y ordenarlos por calificación y distancia.
 
 ## Estado
 
@@ -74,7 +74,7 @@ npm run export:android
 
 Copiar `.env.example` a `.env` y seguir [Lugares reales](docs/LUGARES_REALES.md). La búsqueda requiere la función `nearby-places` y sus migraciones en Supabase, una clave pública de Supabase y la clave de Places guardada exclusivamente en el servidor. Para registro y acceso, seguir [Autenticación con Clerk](docs/AUTENTICACION.md); se utiliza la clave publicable de la aplicación de desarrollo vinculada.
 
-`EXPO_PUBLIC_FEEDBACK_URL` permite configurar un enlace `https://` o `mailto:` para los comentarios de testers. Si no existe, la pantalla explica que el canal todavía está en preparación.
+`EXPO_PUBLIC_FEEDBACK_URL` permite configurar un enlace `https://` o `mailto:` para «Enviar comentarios» en Mi perfil. Si no existe, la pantalla indica que el canal no está disponible.
 
 Consultar [Configuración y pruebas locales](docs/DESARROLLO_LOCAL.md) para conocer el alcance y los siguientes pasos.
 

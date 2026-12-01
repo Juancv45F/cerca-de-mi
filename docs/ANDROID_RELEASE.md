@@ -11,7 +11,7 @@ La versión 0.2.1, código Android 3, añade `config/android-release.pro` median
 ## Verificación del APK real
 
 ```powershell
-npm run verify:android-release -- build/CercaDeMi-0.2.1.apk
+npm run verify:android-release -- build/CercaDeMi-0.3.0.apk
 ```
 
 El script usa únicamente Node.js y examina los métodos reales de los DEX dentro del APK/AAB. Falla si cualquiera de los tres componentes carece del constructor necesario. Ejecutado contra 0.2.0 detectó los tres constructores ausentes, reproduciendo la regresión del archivo entregado.
