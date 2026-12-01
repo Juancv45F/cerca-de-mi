@@ -3,11 +3,11 @@ import { LegalPage } from '@/components/LegalPage';
 export default function TermsScreen() {
   return (
     <LegalPage
-      title="Condiciones de la prueba"
+      title="Condiciones de uso"
       sections={[
         {
-          title: 'Una versión para explorar',
-          body: 'Esta versión permite buscar lugares reales por categoría con Google Maps, crear una cuenta o iniciar sesión con Clerk y publicar, editar o eliminar una reseña propia por lugar. También puedes explorar y leer opiniones como invitado.',
+          title: 'Qué puedes hacer',
+          body: 'Cerca de Mí permite buscar lugares reales por categoría con Google Maps, crear una cuenta o iniciar sesión con Clerk y publicar, editar o eliminar una reseña propia por lugar. También puedes explorar y leer opiniones como invitado.',
         },
         {
           title: 'Fuentes de información',
@@ -24,8 +24,8 @@ export default function TermsScreen() {
           ],
         },
         {
-          title: 'Disponibilidad de la prueba',
-          body: 'La versión puede cambiar, contener errores o dejar de estar disponible durante el desarrollo. La búsqueda tiene límites compartidos de consultas y puede detenerse al agotarlos. Buscar no crea una cuenta.',
+          title: 'Disponibilidad del servicio',
+          body: 'El servicio puede cambiar o tener interrupciones temporales. La búsqueda tiene límites compartidos de consultas y puede detenerse al agotarlos. Buscar no crea una cuenta.',
         },
         {
           title: 'Siguientes versiones',

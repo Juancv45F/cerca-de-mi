@@ -25,13 +25,8 @@ export function LegalPage({
           <Text style={styles.backText}>Volver a mi perfil</Text>
         </Pressable>
         <View style={styles.article}>
-          <Text style={styles.badge}>BORRADOR · VERSIÓN DE DESARROLLO</Text>
           <Text accessibilityRole="header" style={styles.title}>
             {title}
-          </Text>
-          <Text style={styles.body}>
-            Esta información describe la versión de desarrollo actual. El aviso y los términos
-            completos deberán revisarse antes de habilitar cuentas o distribuir la beta.
           </Text>
           {sections.map((section) => (
             <View key={section.title} style={{ gap: 10 }}>
@@ -75,7 +70,6 @@ const styles = StyleSheet.create({
   },
   backText: { color: colors.muted, fontSize: 12 },
   article: { maxWidth: 760, width: '100%', alignSelf: 'center', gap: 28, paddingBottom: 30 },
-  badge: { fontSize: 10, color: colors.primary, letterSpacing: 1.3, fontWeight: '700' },
   title: { fontSize: 34, fontWeight: '800', letterSpacing: -1, color: colors.ink },
   section: { fontSize: 20, fontWeight: '700', color: colors.ink },
   body: { fontSize: 14, lineHeight: 26, color: colors.muted },

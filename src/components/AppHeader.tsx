@@ -24,9 +24,6 @@ export function AppHeader() {
             <Text style={styles.brandName}>
               cerca de mí<Text style={{ color: '#A88955' }}>.</Text>
             </Text>
-            <View style={styles.beta}>
-              <Text style={styles.betaText}>BETA</Text>
-            </View>
           </Pressable>
         </Link>
         {wide ? (
@@ -91,14 +88,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   brandName: { fontSize: 23, fontWeight: '800', color: colors.ink, letterSpacing: -1.1 },
-  beta: {
-    backgroundColor: colors.amber,
-    paddingHorizontal: 7,
-    paddingVertical: 4,
-    borderRadius: 6,
-    marginLeft: 1,
-  },
-  betaText: { fontSize: 9, fontWeight: '800', color: '#876321', letterSpacing: 1 },
   nav: { flexDirection: 'row', gap: 34, alignSelf: 'stretch' },
   navLink: { justifyContent: 'center', alignItems: 'center', gap: 7, paddingTop: 8 },
   navText: { color: colors.muted, fontSize: 14, fontWeight: '500' },

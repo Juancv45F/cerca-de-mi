@@ -45,7 +45,6 @@ export function AuthFrame({
                   <Text style={styles.brandName}>
                     cerca de mí<Text style={{ color: colors.accent }}>.</Text>
                   </Text>
-                  <Text style={styles.beta}>BETA</Text>
                 </Pressable>
               </Link>
               {wide ? (
@@ -94,7 +93,7 @@ export function AuthFrame({
                 <Text style={styles.legalText}>·</Text>
                 <Link href="/legal/terms" asChild>
                   <Pressable accessibilityRole="link">
-                    <Text style={styles.legalText}>Condiciones de la prueba</Text>
+                    <Text style={styles.legalText}>Condiciones de uso</Text>
                   </Pressable>
                 </Link>
               </View>
@@ -123,15 +122,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   brandName: { fontSize: 27, letterSpacing: -1.3, fontWeight: '800', color: colors.ink },
-  beta: {
-    color: '#876321',
-    backgroundColor: colors.amber,
-    fontSize: 9,
-    fontWeight: '800',
-    padding: 6,
-    borderRadius: 5,
-    letterSpacing: 1,
-  },
   compass: {
     width: 140,
     height: 140,

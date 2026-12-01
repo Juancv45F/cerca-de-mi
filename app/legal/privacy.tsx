@@ -3,7 +3,7 @@ import { LegalPage } from '@/components/LegalPage';
 export default function PrivacyScreen() {
   return (
     <LegalPage
-      title="Privacidad durante las pruebas"
+      title="Privacidad"
       sections={[
         {
           title: 'Lugares y calificaciones',
@@ -28,10 +28,6 @@ export default function PrivacyScreen() {
             },
             { label: 'Privacidad de Supabase', url: 'https://supabase.com/privacy' },
           ],
-        },
-        {
-          title: 'Antes de distribuir la beta',
-          body: 'Se completará la identidad del responsable, su contacto, las finalidades y los plazos de conservación. También se documentarán los proveedores, los derechos sobre tus datos y la eliminación de cuenta antes de solicitar información real.',
         },
       ]}
     />

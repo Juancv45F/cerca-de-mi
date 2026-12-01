@@ -46,7 +46,7 @@ function SignUpForm() {
       return;
     }
     if (!accepted) {
-      action.setError('Lee y acepta las condiciones de la prueba para continuar.');
+      action.setError('Lee y acepta las condiciones de uso para continuar.');
       return;
     }
     await action.run(async () => {
@@ -159,7 +159,7 @@ function SignUpForm() {
               {accepted ? <Check size={16} color="#fff" /> : null}
             </View>
             <Text style={{ flex: 1, fontSize: 12, color: colors.ink, lineHeight: 20 }}>
-              He leído la privacidad y acepto las condiciones de esta versión de pruebas.
+              He leído la privacidad y acepto las condiciones de uso.
             </Text>
           </Pressable>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 16 }}>

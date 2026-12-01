@@ -20,7 +20,7 @@ const messages: Record<string, string> = {
   password_reset_required:
     'Necesitas actualizar tu contraseña. Usa «Olvidé mi contraseña» para continuar.',
   session_task_pending:
-    'Tu cuenta necesita completar una configuración adicional antes de entrar. Contacta al responsable de la prueba.',
+    'Tu cuenta necesita completar una configuración adicional antes de entrar. Contacta con soporte.',
 };
 
 export class AuthFlowError extends Error {

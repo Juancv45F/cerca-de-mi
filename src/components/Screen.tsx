@@ -15,7 +15,7 @@ export function Screen({ children }: { children: ReactNode }) {
       <View style={styles.footer}>
         <Text style={styles.footerText}>Cerca de Mí · Un buen lugar para empezar.</Text>
         <Text style={styles.footerNote}>
-          Versión de pruebas {Constants.expoConfig?.version ?? 'en desarrollo'}
+          Versión {Constants.expoConfig?.version ?? 'en desarrollo'}
         </Text>
       </View>
     </ScrollView>
