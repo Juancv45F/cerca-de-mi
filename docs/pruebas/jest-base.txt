@@ -1,0 +1,79 @@
+﻿SUITE auth-flows.test.ts [passed]
+  PASSED verificación antes de activar una sesión no activa una sesión incompleta: needs_first_factor
+  PASSED verificación antes de activar una sesión no activa una sesión incompleta: needs_second_factor
+  PASSED verificación antes de activar una sesión no activa una sesión incompleta: needs_client_trust
+  PASSED verificación antes de activar una sesión no activa una sesión incompleta: needs_new_password
+  PASSED verificación antes de activar una sesión activa una sesión completa mediante Clerk y propaga el fallo de activación
+  PASSED verificación antes de activar una sesión solicita el código para un dispositivo nuevo sin activar todavía la sesión
+  PASSED verificación antes de activar una sesión no trata un fallo al enviar el código como una verificación preparada
+  PASSED verificación antes de activar una sesión un código incorrecto no activa la sesión ni envía otro código
+  PASSED verificación antes de activar una sesión activa la sesión solo después de que Clerk confirme el código
+  PASSED verificación antes de activar una sesión mantiene la autenticación adicional sin intentar omitirla
+  PASSED verificación antes de activar una sesión remite a recuperación si Clerk exige cambiar la contraseña
+  PASSED errores de acceso sin exponer datos del proveedor usa el mismo aviso para correo desconocido y contraseña incorrecta
+  PASSED errores de acceso sin exponer datos del proveedor no muestra mensajes, correos ni tokens devueltos en errores desconocidos
+SUITE auth-navigation.test.ts [passed]
+  PASSED bloquea la navegación si hay tareas de sesión pendientes
+  PASSED respeta la navegación decorada de Clerk para web: https://auth.example.com/refresh
+  PASSED respeta la navegación decorada de Clerk para web: http://localhost:8081/home?__clerk_sync=test
+  PASSED utiliza una ruta interna en Android sin abrir el navegador
+  PASSED no abre esquemas ejecutables que no sean HTTP o HTTPS
+SUITE place-filters.test.ts [passed]
+  PASSED filtrar resultados del proveedor encuentra nombres sin depender de mayúsculas ni acentos
+  PASSED filtrar resultados del proveedor combina categoría y texto
+  PASSED filtrar resultados del proveedor conserva todos los resultados del proveedor si no hay filtros
+  PASSED filtrar resultados del proveedor ordena por distancia o calificación sin modificar los resultados originales
+  PASSED filtrar resultados del proveedor no inventa resultados si el proveedor está vacío o no hay coincidencias
+SUITE community.test.ts [passed]
+  PASSED Datos de perfiles y reseñas normaliza nombres y comentarios antes de enviarlos
+  PASSED Datos de perfiles y reseñas rechaza un nombre fuera del límite: 
+  PASSED Datos de perfiles y reseñas rechaza un nombre fuera del límite:  
+  PASSED Datos de perfiles y reseñas rechaza un nombre fuera del límite: a
+  PASSED Datos de perfiles y reseñas rechaza un nombre fuera del límite: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  PASSED Datos de perfiles y reseñas rechaza estrellas inválidas: 0
+  PASSED Datos de perfiles y reseñas rechaza estrellas inválidas: 6
+  PASSED Datos de perfiles y reseñas rechaza estrellas inválidas: 2.5
+  PASSED Datos de perfiles y reseñas rechaza estrellas inválidas: NaN
+  PASSED Datos de perfiles y reseñas rechaza estrellas inválidas: Infinity
+  PASSED Datos de perfiles y reseñas rechaza comentarios vacíos o fuera del límite
+  PASSED Datos de perfiles y reseñas rechaza comentarios vacíos o fuera del límite
+  PASSED Datos de perfiles y reseñas rechaza comentarios vacíos o fuera del límite
+  PASSED Datos de perfiles y reseñas rechaza comentarios vacíos o fuera del límite
+  PASSED Datos de perfiles y reseñas solo admite identificadores de Google, sin prefijos ni filtros inyectados
+  PASSED Datos de perfiles y reseñas guarda fotos solo en la carpeta del usuario y con formatos de imagen
+  PASSED Datos de perfiles y reseñas no muestra mensajes técnicos ni valores privados del proveedor
+  PASSED Orden de calificaciones con dos fuentes usa las opiniones propias sin cambiar ni atribuir a Google sus valores
+  PASSED Orden de calificaciones con dos fuentes el orden por cercanía sigue dependiendo de la distancia
+SUITE ranking.test.ts [passed]
+  PASSED ranking bayesiano del MVP evita que una única reseña perfecta desplace a un lugar consolidado
+  PASSED ranking bayesiano del MVP penaliza la distancia cuando los demás datos son iguales
+  PASSED ranking bayesiano del MVP muestra después los lugares sin reseñas, sin modificar el arreglo original
+  PASSED ranking bayesiano del MVP rechaza valores inválidos: {"ratingAvg":6,"reviewCount":2,"distanceKm":1}
+  PASSED ranking bayesiano del MVP rechaza valores inválidos: {"ratingAvg":4,"reviewCount":-1,"distanceKm":1}
+  PASSED ranking bayesiano del MVP rechaza valores inválidos: {"ratingAvg":4,"reviewCount":1.5,"distanceKm":1}
+  PASSED ranking bayesiano del MVP rechaza valores inválidos: {"ratingAvg":4,"reviewCount":2,"distanceKm":null}
+SUITE distance.test.ts [passed]
+  PASSED distancia geográfica calcula cero en la misma posición y aproximadamente 111 km por grado en el ecuador
+  PASSED distancia geográfica es simétrica y maneja puntos antípodas sin valores NaN
+  PASSED distancia geográfica rechaza coordenadas y distancias inválidas
+  PASSED distancia geográfica muestra metros o kilómetros según la distancia
+SUITE live-places.test.ts [passed]
+  PASSED contrato de búsqueda real rechaza entradas inválidas: null
+  PASSED contrato de búsqueda real rechaza entradas inválidas: []
+  PASSED contrato de búsqueda real rechaza entradas inválidas: {"action": "unknown"}
+  PASSED contrato de búsqueda real rechaza entradas inválidas: {"action": "nearby", "latitude": 91, "longitude": 0}
+  PASSED contrato de búsqueda real rechaza entradas inválidas: {"action": "nearby", "latitude": 0, "longitude": NaN}
+  PASSED contrato de búsqueda real rechaza entradas inválidas: {"action": "nearby", "latitude": "19", "longitude": 0}
+  PASSED contrato de búsqueda real rechaza entradas inválidas: {"action": "nearby", "latitude": 0, "longitude": 0, "radius": 10001}
+  PASSED contrato de búsqueda real rechaza entradas inválidas: {"action": "nearby", "category": "__proto__", "latitude": 0, "longitude": 0}
+  PASSED contrato de búsqueda real rechaza entradas inválidas: {"action": "details", "placeId": "../secrets"}
+  PASSED contrato de búsqueda real limita alcance, categoría y cantidad sin solicitar reseñas ni fotos
+  PASSED contrato de búsqueda real normaliza datos reales, distingue su fuente y elimina enlaces inseguros
+  PASSED contrato de búsqueda real excluye lugares cerrados permanentemente o con coordenadas inválidas
+  PASSED contrato de búsqueda real rechaza datos del cliente que podrían confundirse con ejemplos o romper el ranking
+  PASSED contrato de búsqueda real filtra y ordena los resultados existentes conservando la atribución
+  PASSED cliente de lugares reales envía la consulta a Supabase y comprueba el contrato devuelto
+  PASSED cliente de lugares reales explica el límite de consultas sin usar ejemplos como respuesta
+  PASSED cliente de lugares reales maneja pérdida de conexión y respuestas inválidas sin ocultarlas
+  PASSED cliente de lugares reales rechaza identificadores inválidos antes de usar la red
+Tests: 71 passed, 0 failed, 71 total

@@ -1,6 +1,7 @@
 # Dependencias y herramientas JavaScript
 node_modules/
 .expo/
+expo-env.d.ts
 .npm/
 .yarn/cache/
 .yarn/unplugged/
@@ -54,3 +55,5 @@ Desktop.ini
 
 # Utilidades locales de preparación
 .local-setup/
+.clerk/
+supabase/.temp/
