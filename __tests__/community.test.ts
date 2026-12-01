@@ -1,6 +1,7 @@
 import {
   communityError,
   initialDisplayName,
+  photoPath,
   validateDisplayName,
   validateGooglePlaceId,
   validateReview,
@@ -38,6 +39,16 @@ describe('Datos de perfiles y reseñas', () => {
     expect(validateGooglePlaceId('ChIJ_ABC-123')).toBe('ChIJ_ABC-123');
     for (const input of ['google:ChIJ123', 'id,other', 'id.eq.1', '', 'a'.repeat(256)])
       expect(() => validateGooglePlaceId(input)).toThrow();
+  });
+  test('guarda fotos solo en la carpeta del usuario y con formatos de imagen', () => {
+    expect(photoPath('user_Abc123', 'image/png', '17-x1')).toEqual({
+      path: 'user_Abc123/17-x1.png',
+      contentType: 'image/png',
+    });
+    expect(photoPath('user_Abc123', undefined, 'a').path).toBe('user_Abc123/a.jpg');
+    expect(() => photoPath('user_Abc123', 'image/gif', 'a')).toThrow();
+    expect(() => photoPath('user_Abc/../x', 'image/jpeg', 'a')).toThrow();
+    expect(() => photoPath('user_Abc123', 'image/jpeg', '../a')).toThrow();
   });
   test('no muestra mensajes técnicos ni valores privados del proveedor', () => {
     const message = 'sk_test_valor_privado_de_ejemplo';

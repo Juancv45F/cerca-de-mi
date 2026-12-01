@@ -10,18 +10,21 @@ export type Database = {
     Tables: {
       profiles: {
         Row: {
+          avatar_path: string | null;
           created_at: string;
           display_name: string;
           updated_at: string;
           user_id: string;
         };
         Insert: {
+          avatar_path?: string | null;
           created_at?: string;
           display_name: string;
           updated_at?: string;
           user_id?: string;
         };
         Update: {
+          avatar_path?: string | null;
           created_at?: string;
           display_name?: string;
           updated_at?: string;
@@ -35,6 +38,7 @@ export type Database = {
           created_at: string;
           google_place_id: string;
           id: string;
+          photo_path: string | null;
           rating: number;
           updated_at: string;
           user_id: string;
@@ -44,6 +48,7 @@ export type Database = {
           created_at?: string;
           google_place_id: string;
           id?: string;
+          photo_path?: string | null;
           rating: number;
           updated_at?: string;
           user_id?: string;
@@ -53,6 +58,7 @@ export type Database = {
           created_at?: string;
           google_place_id?: string;
           id?: string;
+          photo_path?: string | null;
           rating?: number;
           updated_at?: string;
           user_id?: string;

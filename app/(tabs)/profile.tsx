@@ -31,7 +31,7 @@ export default function ProfileScreen() {
   async function openFeedback() {
     if (!feedbackUrl) {
       setFeedbackMessage(
-        'El canal de comentarios todavía está en preparación. Por ahora puedes compartir tus sugerencias con la persona que te mostró esta versión.',
+        'El canal de comentarios no está disponible en este momento. Inténtalo más tarde.',
       );
       return;
     }
@@ -155,8 +155,8 @@ export default function ProfileScreen() {
         >
           <FileText size={20} color={colors.primary} />
           <View style={{ flex: 1, gap: 5 }}>
-            <Text style={styles.rowTitle}>Condiciones de la prueba</Text>
-            <Text style={styles.rowSubtitle}>Alcance de esta versión local</Text>
+            <Text style={styles.rowTitle}>Condiciones de uso</Text>
+            <Text style={styles.rowSubtitle}>Uso del servicio y fuentes de información</Text>
           </View>
           <ChevronRight size={17} color={colors.muted} />
         </Pressable>
@@ -169,7 +169,7 @@ export default function ProfileScreen() {
         >
           <MessageSquare size={20} color={colors.primary} />
           <View style={{ flex: 1, gap: 5 }}>
-            <Text style={styles.rowTitle}>Compartir comentarios</Text>
+            <Text style={styles.rowTitle}>Enviar comentarios</Text>
             <Text style={styles.rowSubtitle}>Ayúdanos a mejorar la experiencia</Text>
           </View>
           <ChevronRight size={17} color={colors.muted} />

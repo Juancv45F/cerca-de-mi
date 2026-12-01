@@ -7,7 +7,7 @@ const messages: Record<string, string> = {
   PLACES_ACCESS_DENIED:
     'Google rechazó la consulta. Revisa la API de Places, la facturación y las restricciones de la clave del servidor.',
   PLACES_QUOTA_EXCEEDED: 'Se alcanzó la cuota de Google. Inténtalo más tarde.',
-  RATE_LIMITED: 'Se alcanzó el límite de consultas de esta prueba. Inténtalo más tarde.',
+  RATE_LIMITED: 'Se alcanzó el límite de consultas disponible. Inténtalo más tarde.',
   INVALID_REQUEST: 'No pudimos interpretar la ubicación o la categoría.',
   PLACE_NOT_FOUND: 'Este lugar ya no está disponible.',
 };

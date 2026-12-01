@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, MapPin, Star } from 'lucide-react-native';
@@ -22,6 +22,7 @@ import { formatDistance, haversineKm } from '@/utils/distance';
 import { getLivePlace } from '@/services/live-places.service';
 import { useLocation } from '@/hooks/useLocation';
 import { GoogleAttribution } from '@/components/GoogleAttribution';
+import { capture } from '@/services/analytics';
 
 export default function PlaceScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -45,6 +46,10 @@ export default function PlaceScreen() {
     refetchOnReconnect: false,
   });
   const place = result.data;
+  const viewedCategory = place?.categoryId;
+  useEffect(() => {
+    if (viewedCategory) capture('place_viewed', { category: viewedCategory });
+  }, [id, viewedCategory]);
   const wide = useWindowDimensions().width >= 900;
   const back = () => (router.canGoBack() ? router.back() : router.replace('/(tabs)/explore'));
 

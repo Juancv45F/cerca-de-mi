@@ -22,6 +22,7 @@ import { usePlaces } from '@/hooks/usePlaces';
 import { useLocation } from '@/hooks/useLocation';
 import type { SortOrder } from '@/types/place';
 import { CommunityNotice } from '@/components/CommunityNotice';
+import { capture } from '@/services/analytics';
 
 export default function ExploreScreen() {
   const params = useLocalSearchParams<{ category?: string; q?: string }>();
@@ -88,6 +89,12 @@ export default function ExploreScreen() {
             style={styles.input}
             maxLength={120}
             returnKeyType="search"
+            onSubmitEditing={() =>
+              capture('search_performed', {
+                query_length: query.trim().length,
+                category: category?.id ?? 'all',
+              })
+            }
           />
           {query ? (
             <Pressable

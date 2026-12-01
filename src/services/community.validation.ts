@@ -39,3 +39,18 @@ export function communityError(error: unknown): Error {
     'No pudimos conectar con la comunidad. Revisa tu conexión e inténtalo de nuevo.',
   );
 }
+
+const photoExtensions: Record<string, string> = {
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp',
+};
+
+// Debe cumplir los checks avatar_path/photo_path y la carpeta <user_id>/ de Storage.
+export function photoPath(userId: string, mimeType: string | null | undefined, id: string) {
+  const extension = photoExtensions[mimeType ?? 'image/jpeg'];
+  if (!extension) throw new Error('Elige una foto en formato JPG, PNG o WebP.');
+  if (!/^user_[A-Za-z0-9]+$/.test(userId) || !/^[A-Za-z0-9_-]+$/.test(id))
+    throw new Error('No pudimos preparar la foto. Inténtalo de nuevo.');
+  return { path: `${userId}/${id}.${extension}`, contentType: mimeType ?? 'image/jpeg' };
+}

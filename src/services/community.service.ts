@@ -2,6 +2,7 @@ import type { CommunityClient } from './supabase';
 import {
   communityError,
   initialDisplayName,
+  photoPath,
   validateDisplayName,
   validateGooglePlaceId,
   validateReview,
@@ -13,8 +14,46 @@ export type Review = Database['public']['Tables']['reviews']['Row'] & {
   profiles: { display_name: string } | null;
 };
 const reviewColumns =
-  'id,google_place_id,user_id,rating,comment,created_at,updated_at,profiles(display_name)' as const;
+  'id,google_place_id,user_id,rating,comment,photo_path,created_at,updated_at,profiles(display_name)' as const;
 export const reviewPageSize = 20;
+export type PhotoBucket = 'avatars' | 'review-photos';
+export type PhotoAsset = { uri: string; mimeType?: string | null };
+
+export async function uploadPhoto(
+  client: CommunityClient,
+  bucket: PhotoBucket,
+  userId: string,
+  asset: PhotoAsset,
+) {
+  const id = `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+  const { path, contentType } = photoPath(userId, asset.mimeType, id);
+  let body: ArrayBuffer;
+  try {
+    body = await (await fetch(asset.uri)).arrayBuffer();
+  } catch {
+    throw new Error('No pudimos leer la foto. Elige otra e inténtalo de nuevo.');
+  }
+  const result = await client.storage.from(bucket).upload(path, body, { contentType });
+  if (result.error)
+    throw new Error('No pudimos subir la foto. Revisa tu conexión e inténtalo de nuevo.');
+  return path;
+}
+
+export function photoUrl(client: CommunityClient, bucket: PhotoBucket, path: string) {
+  return client.storage.from(bucket).getPublicUrl(path).data.publicUrl;
+}
+
+export async function saveAvatar(client: CommunityClient, userId: string, asset: PhotoAsset) {
+  const avatar_path = await uploadPhoto(client, 'avatars', userId, asset);
+  const result = await client
+    .from('profiles')
+    .update({ avatar_path })
+    .eq('user_id', userId)
+    .select()
+    .single();
+  if (result.error) throw communityError(result.error);
+  return result.data;
+}
 
 export async function ensureProfile(
   client: CommunityClient,
@@ -93,13 +132,17 @@ export async function saveReview(
   rating: number,
   comment: string,
   reviewId?: string,
+  photo?: PhotoAsset | null,
 ) {
   const input = validateReview(rating, comment);
   validateGooglePlaceId(placeId);
   await ensureProfile(client, userId, name);
+  const row = photo
+    ? { ...input, photo_path: await uploadPhoto(client, 'review-photos', userId, photo) }
+    : input;
   const request = reviewId
-    ? client.from('reviews').update(input).eq('id', reviewId).eq('user_id', userId)
-    : client.from('reviews').insert({ ...input, google_place_id: placeId });
+    ? client.from('reviews').update(row).eq('id', reviewId).eq('user_id', userId)
+    : client.from('reviews').insert({ ...row, google_place_id: placeId });
   const result = await request.select().single();
   if (result.error) throw communityError(result.error);
   return result.data;

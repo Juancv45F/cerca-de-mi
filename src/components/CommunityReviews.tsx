@@ -1,11 +1,20 @@
 import { useState } from 'react';
 import { router } from 'expo-router';
 import { useMutation } from '@tanstack/react-query';
-import { ActivityIndicator, Pressable, Text, TextInput, View } from 'react-native';
-import { Star } from 'lucide-react-native';
+import { ActivityIndicator, Image, Pressable, Text, TextInput, View } from 'react-native';
+import { Camera, ImagePlus, Star } from 'lucide-react-native';
 import { useAccount } from '@/auth/AccountProvider';
 import { useCommunityReviews, useProfile } from '@/hooks/useCommunity';
-import { deleteReview, saveReview, type Review } from '@/services/community.service';
+import {
+  deleteReview,
+  photoUrl,
+  saveReview,
+  type PhotoAsset,
+  type Review,
+} from '@/services/community.service';
+import { pickPhoto, type PhotoSource } from '@/services/media';
+import { notifyReviewPublished } from '@/services/notifications';
+import { capture } from '@/services/analytics';
 import type { CommunityClient } from '@/services/supabase';
 import { colors } from '@/constants/theme';
 import { Button, SectionTitle } from './ui';
@@ -39,10 +48,34 @@ function ReviewForm({
   const [rating, setRating] = useState(existing?.rating ?? 0);
   const [comment, setComment] = useState(existing?.comment ?? '');
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [photo, setPhoto] = useState<PhotoAsset | null>(null);
+  const [photoError, setPhotoError] = useState('');
   const save = useMutation({
-    mutationFn: () => saveReview(client, placeId, user!.id, name, rating, comment, existing?.id),
-    onSuccess: () => onChanged(existing ? 'Reseña actualizada.' : 'Reseña publicada.'),
+    mutationFn: () =>
+      saveReview(client, placeId, user!.id, name, rating, comment, existing?.id, photo),
+    onSuccess: async () => {
+      if (existing) return onChanged('Reseña actualizada.');
+      capture('review_created', { rating, has_photo: !!photo });
+      const notified = await notifyReviewPublished();
+      await onChanged(
+        notified
+          ? 'Reseña publicada.'
+          : 'Reseña publicada. Activa las notificaciones en los ajustes del teléfono para recibir avisos.',
+      );
+    },
   });
+  async function choosePhoto(source: PhotoSource) {
+    setPhotoError('');
+    try {
+      const picked = await pickPhoto(source, 'review');
+      if (picked) setPhoto(picked);
+    } catch (error) {
+      setPhotoError(error instanceof Error ? error.message : 'No pudimos abrir la foto.');
+    }
+  }
+  const previewUri =
+    photo?.uri ??
+    (existing?.photo_path ? photoUrl(client, 'review-photos', existing.photo_path) : null);
   const remove = useMutation({
     mutationFn: () => deleteReview(client, existing!.id, user!.id),
     onSuccess: () => onChanged('Tu reseña se eliminó.'),
@@ -107,6 +140,36 @@ function ReviewForm({
         }}
       />
       <Text style={{ color: colors.muted }}>{comment.length}/2000 caracteres</Text>
+      {previewUri ? (
+        <Image
+          source={{ uri: previewUri }}
+          accessibilityLabel="Foto de tu reseña"
+          style={{ width: '100%', aspectRatio: 4 / 3, borderRadius: 12 }}
+        />
+      ) : null}
+      <View style={{ flexDirection: 'row', gap: 10, flexWrap: 'wrap' }}>
+        <Button secondary icon={Camera} disabled={busy} onPress={() => void choosePhoto('camera')}>
+          Tomar foto
+        </Button>
+        <Button
+          secondary
+          icon={ImagePlus}
+          disabled={busy}
+          onPress={() => void choosePhoto('library')}
+        >
+          Elegir de galería
+        </Button>
+        {photo ? (
+          <Button secondary disabled={busy} onPress={() => setPhoto(null)}>
+            Quitar foto
+          </Button>
+        ) : null}
+      </View>
+      {photoError ? (
+        <Text accessibilityRole="alert" style={{ color: colors.error }}>
+          {photoError}
+        </Text>
+      ) : null}
       <Button
         loading={save.isPending}
         disabled={busy}
@@ -208,6 +271,13 @@ export function CommunityReviews({ placeId }: { placeId: string }) {
           </Text>
           <Stars rating={review.rating} />
           <Text style={{ color: colors.ink, fontSize: 14, lineHeight: 22 }}>{review.comment}</Text>
+          {client && review.photo_path ? (
+            <Image
+              source={{ uri: photoUrl(client, 'review-photos', review.photo_path) }}
+              accessibilityLabel={`Foto de la reseña de ${review.profiles?.display_name ?? 'un miembro'}`}
+              style={{ width: '100%', maxWidth: 420, aspectRatio: 4 / 3, borderRadius: 12 }}
+            />
+          ) : null}
           <Text style={{ color: colors.muted, fontSize: 12 }}>
             {new Date(review.created_at).toLocaleDateString('es-MX')}
             {review.updated_at !== review.created_at ? ' · Editada' : ''}
