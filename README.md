@@ -47,7 +47,7 @@ Flujo: `feature/*` → Pull Request a `develop` → Pull Request de entrega a `m
 ## Comenzar el desarrollo
 
 ```bash
-git clone https://github.com/Juancv45F/cerca-de-mi.git
+git clone https://github.com/dAniElopalv/cerca-de-mi.git
 cd cerca-de-mi
 git switch --track origin/feature/resenas-ranking
 npm ci

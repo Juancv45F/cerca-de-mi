@@ -4,7 +4,7 @@ Inicio de la configuración: **23 de octubre de 2026**.
 
 ## Entrega inicial del repositorio
 
-Repositorio privado: `Juancv45F/cerca-de-mi`. Cuenta con `main`, `develop` y siete ramas de funcionalidad. La protección automática no está habilitada porque el plan de GitHub exige Pro para este repositorio privado. El flujo de Pull Request y revisión está documentado.
+Repositorio privado: `dAniElopalv/cerca-de-mi`. Cuenta con `main`, `develop` y siete ramas de funcionalidad. La protección automática no está habilitada porque el plan de GitHub exige Pro para este repositorio privado. El flujo de Pull Request y revisión está documentado.
 
 - README con alcance y tecnologías previstas.
 - Documento de planeación original conservado como referencia.
@@ -31,7 +31,7 @@ Esta etapa todavía no constituye el MVP completo. Las pantallas legales describ
 - [x] Proyecto Supabase conectado y migraciones mínimas de contador aplicadas. El SQL de perfiles y reseñas del documento sigue pendiente de revisión.
 - [x] Claves de Google Cloud y secreto de Places configurados; una búsqueda real devuelve 20 resultados.
 - [ ] Completar Firebase, cuotas de Google y configuración de distribución.
-- [x] Proyecto EAS asociado a `@juancv45f/cerca-de-mi`, entorno `preview` con claves públicas y firma Android administrada por EAS.
+- [x] Proyecto EAS asociado a `@dAniElopalv/cerca-de-mi` (pendiente de `eas init`), entorno `preview` con claves públicas y firma Android administrada por EAS.
 - [ ] Asociar Firebase antes de distribuir versiones por App Distribution.
 - [x] Valores públicos en `.env` local ignorado; clave de Places solo en Supabase.
 

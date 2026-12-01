@@ -9,7 +9,7 @@
     "backgroundColor": "#F8F9F5",
     "icon": "./assets/images/icon.png",
     "android": {
-      "package": "com.juancv45f.cercademi",
+      "package": "com.danielopalv.cercademi",
       "versionCode": 4,
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
@@ -73,11 +73,8 @@
         "asyncRoutes": {
           "web": true
         }
-      },
-      "eas": {
-        "projectId": "c8a9ee36-2db5-40cf-bca8-06faf98734fe"
       }
     },
-    "owner": "juancv45f"
+    "owner": "dAniElopalv"
   }
 }

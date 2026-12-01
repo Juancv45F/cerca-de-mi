@@ -22,7 +22,7 @@ Ambas tablas tienen RLS. Solo el dueño autenticado por la instancia de Clerk co
 La clave `GOOGLE_MAPS_ANDROID_API_KEY` está en `.env` local y en el entorno `preview` de EAS como variable sensible. `app.config.js` la entrega al plugin nativo; no se guarda su valor en Git. La clave forma parte del cliente Android y debe estar restringida al SDK, paquete y certificado de la app:
 
 - API: Maps SDK for Android.
-- Paquete: `com.juancv45f.cercademi`.
+- Paquete: `com.danielopalv.cercademi`.
 - SHA-1 de la firma EAS: `24:3E:6D:9B:84:45:95:C2:F1:90:B3:F0:F8:90:0A:11:2F:1D:FA:C8`.
 
 El usuario confirmó esa configuración. Reutilizar la firma al compilar futuras versiones. Una firma distinta requiere actualizar la restricción de Google Cloud. Las claves de servidor permanecen fuera del cliente.

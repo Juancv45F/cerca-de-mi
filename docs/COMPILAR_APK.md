@@ -1,6 +1,6 @@
 # Compilar el APK de Android
 
-Proyecto: [@juancv45f/cerca-de-mi](https://expo.dev/accounts/juancv45f/projects/cerca-de-mi). Identificador Android: `com.juancv45f.cercademi`. El perfil `preview` genera una aplicación instalable, con JavaScript incluido, sin depender de Expo Go ni de un servidor local.
+Proyecto: `@dAniElopalv/cerca-de-mi` (pendiente de `eas init` en la cuenta de Daniel). Identificador Android: `com.danielopalv.cercademi`. El perfil `preview` genera una aplicación instalable, con JavaScript incluido, sin depender de Expo Go ni de un servidor local.
 
 ## Configuración
 
