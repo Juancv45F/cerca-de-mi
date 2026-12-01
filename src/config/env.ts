@@ -16,3 +16,8 @@ export const livePlacesConfigured =
 export const googleMapsWebKey = process.env.EXPO_PUBLIC_GOOGLE_MAPS_WEB_KEY?.trim() ?? '';
 
 export const clerkPublishableKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY?.trim() ?? '';
+
+export const posthogConfig = {
+  key: process.env.EXPO_PUBLIC_POSTHOG_KEY?.trim() ?? '',
+  host: process.env.EXPO_PUBLIC_POSTHOG_HOST?.trim() || 'https://us.i.posthog.com',
+};

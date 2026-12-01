@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, type ReactNode } from 'react';
 import { ClerkProvider, useAuth, useClerk, useSession, useUser } from '@clerk/expo';
 import { tokenCache } from '@clerk/expo/token-cache';
 import { clerkPublishableKey } from '@/config/env';
+import { posthog } from '@/services/analytics';
 
 type Account = {
   status: 'loading' | 'signed-out' | 'signed-in' | 'unavailable';
@@ -36,6 +37,7 @@ function ClerkAccount({ children }: { children: ReactNode }) {
         : null,
     signOut: async () => {
       await signOut();
+      posthog?.reset();
     },
     getToken,
   };

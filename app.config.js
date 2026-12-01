@@ -12,6 +12,7 @@ module.exports = ({ config }) => {
         'expo-build-properties',
         {
           android: {
+            buildArchs: ['arm64-v8a'],
             extraProguardRules: fs.readFileSync(
               require.resolve('./config/android-release.pro'),
               'utf8',
